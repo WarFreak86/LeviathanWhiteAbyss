@@ -1,0 +1,19 @@
+{
+  "pack": "Leviathan Updated Codex Docs",
+  "focus": "Rugged detailed whaling captain art direction integrated into design, roadmap, asset pipeline, sprite import, and QA",
+  "files": [
+    "AGENTS.md",
+    "README_LEVIATHAN.md",
+    "docs/ART_PIPELINE.md",
+    "docs/CAPTAIN_ART_DIRECTION.md",
+    "docs/CODEX_PHASE_PROMPTS.md",
+    "docs/DATA_SCHEMAS.md",
+    "docs/GAME_DESIGN.md",
+    "docs/PIXEL_ART_STYLE_GUIDE.md",
+    "docs/QA_TEST_PLAN.md",
+    "docs/ROADMAP.md",
+    "docs/SPRITE_IMPORT_AND_ANIMATION_SPEC.md",
+    "docs/TECHNICAL_ARCHITECTURE.md",
+    "docs/VERTICAL_SLICE.md"
+  ]
+}
