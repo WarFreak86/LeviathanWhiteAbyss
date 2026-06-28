@@ -198,6 +198,35 @@ func _run() -> void:
 		enemy_definitions.has("charted_waters_boarder"),
 		"charted waters boarder data indexed"
 	)
+	_check(
+		enemy_definitions.has("blackfin_deck_parasite"),
+		"Blackfin parasite data indexed"
+	)
+	var boss_data := _check_versioned_data(
+		"res://data/bosses/blackfin_saint.json",
+		[
+			"id",
+			"name",
+			"act",
+			"region",
+			"max_health",
+			"phases",
+			"weak_points",
+			"attacks",
+			"rewards",
+			"depth_increase",
+			"obsession_gain",
+			"story_flags_on_defeat",
+		]
+	)
+	_check(
+		String(boss_data.get("id", "")) == "blackfin_saint",
+		"Blackfin Saint stable ID loaded"
+	)
+	_check(
+		float(boss_data.get("max_health", 0.0)) > 0.0,
+		"Blackfin Saint health is valid"
+	)
 
 	ShipManager.reset_ship()
 	GameState.clear_voyage_failure()

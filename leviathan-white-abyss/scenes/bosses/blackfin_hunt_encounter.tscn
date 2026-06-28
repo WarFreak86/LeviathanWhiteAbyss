@@ -1,0 +1,121 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/blackfin_hunt_encounter.gd" id="1_encounter"]
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.025, 0.03, 0.028, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.48, 0.33, 0.19, 1)
+
+[node name="BlackfinHuntEncounter" type="Node2D"]
+script = ExtResource("1_encounter")
+
+[node name="TrackingClues" type="Node2D" parent="."]
+
+[node name="BloodTrail" type="Node2D" parent="TrackingClues"]
+unique_name_in_owner = true
+position = Vector2(0, -230)
+
+[node name="Trail" type="Line2D" parent="TrackingClues/BloodTrail"]
+points = PackedVector2Array(-52, 22, -24, 3, 2, 15, 27, -8, 58, -1)
+width = 7.0
+default_color = Color(0.38, 0.055, 0.045, 0.86)
+
+[node name="Label" type="Label" parent="TrackingClues/BloodTrail"]
+offset_left = -42.0
+offset_top = -38.0
+offset_right = 42.0
+offset_bottom = -16.0
+text = "BLOOD"
+horizontal_alignment = 1
+
+[node name="DeadFishPatch" type="Node2D" parent="TrackingClues"]
+unique_name_in_owner = true
+position = Vector2(250, -230)
+
+[node name="Fish1" type="Polygon2D" parent="TrackingClues/DeadFishPatch"]
+polygon = PackedVector2Array(-38, -4, -22, -12, -5, -4, -21, 4)
+color = Color(0.55, 0.58, 0.51, 1)
+
+[node name="Fish2" type="Polygon2D" parent="TrackingClues/DeadFishPatch"]
+polygon = PackedVector2Array(5, 12, 21, 4, 39, 12, 21, 20)
+color = Color(0.44, 0.49, 0.46, 1)
+
+[node name="Label" type="Label" parent="TrackingClues/DeadFishPatch"]
+offset_left = -52.0
+offset_top = -38.0
+offset_right = 52.0
+offset_bottom = -16.0
+text = "DEAD WATER"
+horizontal_alignment = 1
+
+[node name="FalseLantern" type="Node2D" parent="TrackingClues"]
+unique_name_in_owner = true
+position = Vector2(250, 20)
+
+[node name="Glow" type="Polygon2D" parent="TrackingClues/FalseLantern"]
+polygon = PackedVector2Array(0, -25, 17, -12, 21, 9, 7, 24, -11, 19, -22, 1, -15, -17)
+color = Color(0.87, 0.68, 0.30, 0.72)
+
+[node name="Core" type="Polygon2D" parent="TrackingClues/FalseLantern"]
+polygon = PackedVector2Array(0, -10, 8, -3, 7, 9, -5, 10, -10, 0)
+color = Color(1, 0.89, 0.53, 1)
+
+[node name="Label" type="Label" parent="TrackingClues/FalseLantern"]
+offset_left = -60.0
+offset_top = -49.0
+offset_right = 60.0
+offset_bottom = -27.0
+text = "FALSE LANTERN"
+horizontal_alignment = 1
+
+[node name="BossContainer" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="ImpactFlash" type="ColorRect" parent="Interface"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HuntPanel" type="PanelContainer" parent="Interface"]
+offset_left = 310.0
+offset_top = 140.0
+offset_right = 628.0
+offset_bottom = 212.0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="VBox" type="VBoxContainer" parent="Interface/HuntPanel"]
+layout_mode = 2
+
+[node name="HuntPhaseLabel" type="Label" parent="Interface/HuntPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.69, 0.41, 1)
+theme_override_font_sizes/font_size = 12
+text = "HUNT: FOLLOW THE SIGNS"
+horizontal_alignment = 1
+
+[node name="HuntDetailLabel" type="Label" parent="Interface/HuntPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Blood, dead fish, false lantern."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BossHealthBar" type="ProgressBar" parent="Interface/HuntPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+value = 100.0
+show_percentage = false

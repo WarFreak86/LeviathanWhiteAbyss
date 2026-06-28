@@ -32,13 +32,14 @@ func _refresh() -> void:
 	]
 	var lines: Array[String] = []
 	for member: Dictionary in CrewManager.get_roster():
-		lines.append("%-18s  %-10s  HP %3d  M %3d  L %3d  %s" % [
+		lines.append("%-18s  %-10s  HP %3d  M %3d  L %3d  %s / %s" % [
 			String(member["name"]),
 			String(member["role"]).replace("_", " "),
 			roundi(float(member["health"])),
 			roundi(float(member["morale"])),
 			roundi(float(member["loyalty"])),
 			String(member["injury_state"]).to_upper(),
+			String(member["status"]).to_upper(),
 		])
 	roster_label.text = "\n".join(lines)
 

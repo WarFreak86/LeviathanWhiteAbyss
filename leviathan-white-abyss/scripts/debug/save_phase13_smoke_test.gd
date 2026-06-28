@@ -164,6 +164,36 @@ func _run() -> void:
 		"after-boss reason stored"
 	)
 
+	var absolute_test_path := ProjectSettings.globalize_path(TEST_SAVE_PATH)
+	var backup_test_path := absolute_test_path + ".bak"
+	var temporary_test_path := absolute_test_path + ".tmp"
+	_check(
+		DirAccess.rename_absolute(absolute_test_path, backup_test_path) == OK,
+		"interrupted backup state created"
+	)
+	_check(
+		SaveManager.has_save(),
+		"valid interrupted backup recovers automatically"
+	)
+	_check(
+		FileAccess.file_exists(absolute_test_path)
+			and not FileAccess.file_exists(backup_test_path),
+		"backup promoted to production save"
+	)
+	_check(
+		DirAccess.rename_absolute(absolute_test_path, temporary_test_path) == OK,
+		"interrupted temporary state created"
+	)
+	_check(
+		SaveManager.has_save(),
+		"valid interrupted temporary save recovers automatically"
+	)
+	_check(
+		FileAccess.file_exists(absolute_test_path)
+			and not FileAccess.file_exists(temporary_test_path),
+		"temporary save promoted when no backup exists"
+	)
+
 	var sentinel_inventory := {"coin": 999}
 	GameState.inventory = sentinel_inventory.duplicate()
 	_write_text(TEST_SAVE_PATH, "{broken json")
@@ -212,6 +242,36 @@ func _run() -> void:
 	_check(
 		GameState.inventory == sentinel_inventory,
 		"invalid scene does not mutate live state"
+	)
+
+	valid_snapshot["current_scene"] = GameState.PORT_SCENE
+	valid_snapshot["ship_state"] = {
+		"sections": [],
+		"active_statuses": {},
+		"installed_upgrades": [],
+	}
+	_write_text(TEST_SAVE_PATH, JSON.stringify(valid_snapshot))
+	_check(not SaveManager.load_game(false), "malformed nested ship rejected")
+	_check(
+		SaveManager.last_error_id == &"invalid_save",
+		"malformed ship reports invalid save"
+	)
+	_check(
+		GameState.inventory == sentinel_inventory,
+		"malformed ship does not mutate live state"
+	)
+
+	valid_snapshot["ship_state"] = after_snapshot["ship_state"]
+	valid_snapshot["crew_roster"] = [{}]
+	_write_text(TEST_SAVE_PATH, JSON.stringify(valid_snapshot))
+	_check(not SaveManager.load_game(false), "malformed nested crew rejected")
+	_check(
+		SaveManager.last_error_id == &"invalid_save",
+		"malformed crew reports invalid save"
+	)
+	_check(
+		GameState.inventory == sentinel_inventory,
+		"malformed crew does not mutate live state"
 	)
 
 	SaveManager.delete_save()

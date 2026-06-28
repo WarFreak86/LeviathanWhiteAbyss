@@ -132,6 +132,7 @@ func heal_member(crew_id: StringName) -> bool:
 	if (
 		is_equal_approx(float(member["health"]), 100.0)
 		and String(member["injury_state"]) == "healthy"
+		and String(member["status"]) != "panicked"
 	):
 		return false
 	member["health"] = 100.0
@@ -140,6 +141,36 @@ func heal_member(crew_id: StringName) -> bool:
 	roster[index] = member
 	_commit_member_change(crew_id, member)
 	return true
+
+
+func panic_members(count: int) -> Array[StringName]:
+	var panicked_ids: Array[StringName] = []
+	if count <= 0:
+		return panicked_ids
+	var candidates := get_roster()
+	candidates.sort_custom(
+		func(first: Dictionary, second: Dictionary) -> bool:
+			return float(first.get("fear_resistance", 0.0)) \
+				< float(second.get("fear_resistance", 0.0))
+	)
+	for candidate: Dictionary in candidates:
+		if panicked_ids.size() >= count:
+			break
+		if String(candidate.get("status", "dead")) in ["dead", "missing"]:
+			continue
+		var crew_id := StringName(candidate["id"])
+		var index := _find_member_index(crew_id)
+		if index < 0:
+			continue
+		var member: Dictionary = roster[index]
+		member["status"] = "panicked"
+		member["morale"] = maxf(float(member["morale"]) - 12.0, 0.0)
+		roster[index] = member
+		crew_member_changed.emit(crew_id, member.duplicate(true))
+		panicked_ids.append(crew_id)
+	_sync_roster()
+	refresh_morale()
+	return panicked_ids
 
 
 func heal_all_active() -> int:

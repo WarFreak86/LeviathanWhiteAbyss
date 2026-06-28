@@ -22,6 +22,28 @@
       "depth_min": 0,
       "depth_max": 0,
       "loot_table": "none"
+    },
+    {
+      "id": "blackfin_deck_parasite",
+      "name": "Saint's Leech",
+      "enemy_type": "parasite",
+      "max_health": 2.0,
+      "damage": 8.0,
+      "movement_speed": 56.0,
+      "attack_range": 38.0,
+      "attack_cooldown": 1.35,
+      "movement_profile": "chase_captain",
+      "attack_profile": "bite_and_burrow",
+      "ship_damage": {
+        "section_id": "deck",
+        "amount": 4.0
+      },
+      "weaknesses": [
+        "harpoon"
+      ],
+      "depth_min": 0,
+      "depth_max": 1,
+      "loot_table": "none"
     }
   ]
 }

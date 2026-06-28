@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "blackfin_saint",
+  "name": "Blackfin Saint",
+  "act": 1,
+  "region": "charted_waters",
+  "max_health": 180.0,
+  "phases": [
+    "tracking",
+    "surface_fight",
+    "deck_breach",
+    "final_harpoon",
+    "defeated"
+  ],
+  "weak_points": [
+    "eye",
+    "torn_fin",
+    "open_wound"
+  ],
+  "attacks": [
+    "tail_slam",
+    "dive_ram",
+    "toxic_spray"
+  ],
+  "attack_profiles": {
+    "tail_slam": {
+      "telegraph": "The black fin rises — turn away from the tail!",
+      "ship_section": "deck",
+      "damage": 13.0,
+      "cooldown": 3.2,
+      "avoidance": "proximity",
+      "hit_radius": 155.0
+    },
+    "dive_ram": {
+      "telegraph": "The Saint dives. Brace for the ram!",
+      "ship_section": "hull",
+      "damage": 18.0,
+      "cooldown": 4.0,
+      "avoidance": "target_snapshot",
+      "hit_radius": 60.0
+    },
+    "toxic_spray": {
+      "telegraph": "Its blowhole swells with black poison!",
+      "ship_section": "lower_hold",
+      "damage": 9.0,
+      "cooldown": 3.6,
+      "status_effect": "flooding",
+      "avoidance": "target_snapshot",
+      "hit_radius": 78.0
+    }
+  },
+  "deck_breach_health_ratio": 0.45,
+  "telegraph_duration": 0.8,
+  "tracking_clues": [
+    "blood_trail",
+    "dead_fish_patch",
+    "false_lantern"
+  ],
+  "rewards": {
+    "coin": 100,
+    "whale_oil": 8,
+    "bone": 4,
+    "abyssal_tissue": 1
+  },
+  "depth_increase": 1,
+  "obsession_gain": 18,
+  "victory_morale_change": -4.0,
+  "story_flags_on_defeat": [
+    "blackfin_saint_defeated",
+    "first_major_hunt_complete",
+    "blackfin_trophy_upgrade_unlocked",
+    "first_mate_blackfin_warning_pending"
+  ],
+  "description": "A diseased whale-like horror whose black fin cuts through fog like a funeral blade."
+}

@@ -6,6 +6,9 @@ const SCENE_PATHS := [
 	"res://scenes/ports/port.tscn",
 	"res://scenes/sailing/sailing.tscn",
 	"res://scenes/deck/deck.tscn",
+	"res://scenes/deck/blackfin_parasite.tscn",
+	"res://scenes/bosses/blackfin_saint.tscn",
+	"res://scenes/bosses/blackfin_hunt_encounter.tscn",
 	"res://scenes/characters/captain/captain.tscn",
 	"res://scenes/underwater/underwater.tscn",
 ]

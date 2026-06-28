@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://scripts/sailing/sailing_scene.gd" id="1_scene"]
 [ext_resource type="Script" path="res://scripts/sailing/sailing_environment.gd" id="2_environment"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/sailing/depth_atmosphere.tscn" id="11_depth"]
 [ext_resource type="PackedScene" path="res://scenes/combat/harpoon_cannon.tscn" id="12_harpoon"]
 [ext_resource type="Script" path="res://scripts/ui/harpoon_hud.gd" id="13_harpoon_hud"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/blackfin_hunt_encounter.tscn" id="14_blackfin"]
 
 [sub_resource type="CapsuleShape2D" id="Shape_ship"]
 radius = 12.0
@@ -166,6 +167,10 @@ position_smoothing_speed = 4.0
 
 [node name="SeaBeasts" type="Node2D" parent="."]
 unique_name_in_owner = true
+
+[node name="BlackfinHuntEncounter" parent="." instance=ExtResource("14_blackfin")]
+unique_name_in_owner = true
+target_path = NodePath("../PlayerShip")
 
 [node name="Interface" type="CanvasLayer" parent="."]
 

@@ -10,10 +10,18 @@ extends Control
 @onready var depth_label: Label = %DepthLabel
 @onready var crew_morale_label: Label = %CrewMoraleLabel
 @onready var speed_bar: ProgressBar = %SpeedBar
+@onready var instructions: Label = get_node(
+	"ControlsPanel/HBox/Instructions"
+)
 
 
 func _ready() -> void:
 	speed_bar.max_value = ship.max_forward_speed * 0.085
+	instructions.text = (
+		"  WASD Helm  •  Space Fire  •  X Cut Line  •  F7 Spawn Beast"
+		if GameState.debug_mode
+		else "  WASD Helm  •  Space Fire  •  X Cut Harpoon Line"
+	)
 	CrewManager.crew_morale_changed.connect(_on_crew_morale_changed)
 	ObsessionManager.obsession_changed.connect(_on_obsession_changed)
 	ObsessionManager.obsession_tier_changed.connect(_on_obsession_tier_changed)

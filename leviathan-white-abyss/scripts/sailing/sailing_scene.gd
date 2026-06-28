@@ -10,6 +10,13 @@ const TEST_SEA_BEAST_SCENE := preload(
 @onready var sailing_environment: SailingEnvironment = %SailingEnvironment
 @onready var harpoon_cannon: HarpoonCannon = %HarpoonCannon
 @onready var sea_beasts: Node2D = %SeaBeasts
+@onready var blackfin_encounter: BlackfinHuntEncounter = %BlackfinHuntEncounter
+@onready var deck_button: Button = get_node(
+	"Interface/SailingHUD/ControlsPanel/HBox/DeckButton"
+)
+@onready var port_button: Button = get_node(
+	"Interface/SailingHUD/ControlsPanel/HBox/PortButton"
+)
 
 
 func _ready() -> void:
@@ -21,8 +28,13 @@ func _ready() -> void:
 	ShipManager.ship_section_repaired.connect(_on_section_health_changed)
 	ShipManager.ship_sunk.connect(_on_ship_sunk)
 	DepthManager.depth_modifiers_changed.connect(_on_depth_modifiers_changed)
+	blackfin_encounter.progression_changed.connect(
+		_on_blackfin_progression_changed
+	)
+	blackfin_encounter.hunt_completed.connect(_on_blackfin_hunt_completed)
 	_apply_mast_condition()
 	_apply_depth_weather()
+	_refresh_hunt_navigation()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -95,10 +107,14 @@ func _apply_depth_weather() -> void:
 
 
 func _on_deck_pressed() -> void:
+	if not blackfin_encounter.can_enter_deck():
+		return
 	GameState.change_voyage_state(&"deck", GameState.DECK_SCENE)
 
 
 func _on_port_pressed() -> void:
+	if not blackfin_encounter.can_return_to_port():
+		return
 	GameState.change_voyage_state(&"port", GameState.PORT_SCENE)
 
 
@@ -109,4 +125,32 @@ func _on_ship_sunk() -> void:
 		&"ship_sunk",
 		"The hull has failed and the voyage is over. "
 		+ "This is temporary vertical-slice failure handling."
+	)
+
+
+func _on_blackfin_progression_changed(_phase_id: StringName) -> void:
+	_refresh_hunt_navigation()
+
+
+func _on_blackfin_hunt_completed() -> void:
+	_refresh_hunt_navigation()
+
+
+func _refresh_hunt_navigation() -> void:
+	deck_button.disabled = not blackfin_encounter.can_enter_deck()
+	port_button.disabled = not blackfin_encounter.can_return_to_port()
+	deck_button.tooltip_text = (
+		"Deck access is locked while the hunt is active."
+		if deck_button.disabled
+		else "Go to the deck."
+	)
+	port_button.tooltip_text = (
+		"The hunt must be finished before returning."
+		if port_button.disabled
+		else "Return to New Bedford."
+	)
+	port_button.text = (
+		"Return to Port"
+		if blackfin_encounter.phase == &"defeated"
+		else "Port"
 	)

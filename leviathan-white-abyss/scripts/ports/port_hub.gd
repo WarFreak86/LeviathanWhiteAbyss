@@ -32,6 +32,7 @@ func _ready() -> void:
 	_connect_location_buttons()
 	select_location(&"tavern")
 	_refresh_port_state()
+	_show_pending_return_event()
 
 
 func select_location(location_id: StringName) -> void:
@@ -92,7 +93,11 @@ func execute_action(action_id: StringName) -> bool:
 
 
 func can_leave_port() -> bool:
-	return bool(GameState.story_flags.get("blackfin_hunt_accepted", false))
+	return (
+		String(GameState.story_flags.get("active_hunt", ""))
+			== "blackfin_saint"
+		and &"blackfin_saint" not in GameState.defeated_bosses
+	)
 
 
 func _on_action_pressed(action_id: StringName) -> void:
@@ -192,6 +197,7 @@ func _treat_crew(cost: int) -> bool:
 			and (
 				float(member["health"]) < 100.0
 				or String(member["injury_state"]) != "healthy"
+				or String(member["status"]) == "panicked"
 			)
 		):
 			needs_treatment = true
@@ -215,6 +221,8 @@ func _accept_counsel(cost: int) -> bool:
 
 
 func _accept_blackfin_hunt() -> bool:
+	if &"blackfin_saint" in GameState.defeated_bosses:
+		return _report(false, "The Blackfin Saint is already dead.")
 	if bool(GameState.story_flags.get("blackfin_hunt_accepted", false)):
 		return _report(false, "The Blackfin contract is already signed.")
 	GameState.story_flags["blackfin_hunt_accepted"] = true
@@ -262,11 +270,12 @@ func _refresh_port_state() -> void:
 		roundi(float(hull.get("max_health", 0.0))),
 	]
 	var hunt_accepted := can_leave_port()
-	voyage_label.text = (
-		"CONTRACT: BLACKFIN SAINT"
-		if hunt_accepted
-		else "NO HUNT ACCEPTED"
-	)
+	if &"blackfin_saint" in GameState.defeated_bosses:
+		voyage_label.text = "BLACKFIN HUNT COMPLETE"
+	elif hunt_accepted:
+		voyage_label.text = "CONTRACT: BLACKFIN SAINT"
+	else:
+		voyage_label.text = "NO HUNT ACCEPTED"
 	leave_button.disabled = not hunt_accepted
 
 
@@ -281,6 +290,23 @@ func _ensure_starting_inventory() -> void:
 			+ int(starting[resource_id])
 		)
 	GameState.story_flags["new_bedford_provisioned"] = true
+
+
+func _show_pending_return_event() -> void:
+	if not bool(
+		GameState.story_flags.get(
+			"first_mate_blackfin_warning_pending",
+			false
+		)
+	):
+		return
+	GameState.story_flags["first_mate_blackfin_warning_pending"] = false
+	GameState.story_flags["first_mate_blackfin_warning_seen"] = true
+	_report(
+		true,
+		"Harrow: We killed a sick thing, Captain. "
+		+ "Do not mistake its death for absolution."
+	)
 
 
 func _connect_location_buttons() -> void:

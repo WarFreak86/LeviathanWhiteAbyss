@@ -28,6 +28,7 @@ var last_error_message: String = ""
 
 
 func has_save() -> bool:
+	_recover_interrupted_save()
 	return FileAccess.file_exists(save_path)
 
 
@@ -56,6 +57,7 @@ func save_game(
 
 
 func load_game(change_scene: bool = true) -> bool:
+	_recover_interrupted_save()
 	var snapshot := _read_snapshot()
 	if snapshot.is_empty():
 		return false
@@ -85,10 +87,19 @@ func autosave_after_boss(boss_id: StringName) -> bool:
 
 
 func delete_save() -> bool:
-	if not FileAccess.file_exists(save_path):
-		return true
-	var error := DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path))
-	return error == OK
+	var absolute_path := ProjectSettings.globalize_path(save_path)
+	var succeeded := true
+	for candidate: String in [
+		absolute_path,
+		absolute_path + ".tmp",
+		absolute_path + ".bak",
+	]:
+		if FileAccess.file_exists(candidate):
+			succeeded = (
+				DirAccess.remove_absolute(candidate) == OK
+				and succeeded
+			)
+	return succeeded
 
 
 func set_save_path_for_testing(path: String) -> bool:
@@ -153,6 +164,53 @@ func _read_snapshot() -> Dictionary:
 	if not _validate_snapshot(snapshot):
 		return {}
 	return snapshot
+
+
+func _recover_interrupted_save() -> bool:
+	var absolute_path := ProjectSettings.globalize_path(save_path)
+	var temporary_path := absolute_path + ".tmp"
+	var backup_path := absolute_path + ".bak"
+	if FileAccess.file_exists(absolute_path):
+		if FileAccess.file_exists(temporary_path):
+			DirAccess.remove_absolute(temporary_path)
+		return true
+	if (
+		FileAccess.file_exists(backup_path)
+		and _is_valid_snapshot_file(backup_path)
+	):
+		var backup_error := DirAccess.rename_absolute(
+			backup_path,
+			absolute_path
+		)
+		if backup_error == OK:
+			if FileAccess.file_exists(temporary_path):
+				DirAccess.remove_absolute(temporary_path)
+			return true
+	if (
+		FileAccess.file_exists(temporary_path)
+		and _is_valid_snapshot_file(temporary_path)
+	):
+		return DirAccess.rename_absolute(
+			temporary_path,
+			absolute_path
+		) == OK
+	return false
+
+
+func _is_valid_snapshot_file(absolute_path: String) -> bool:
+	var file := FileAccess.open(absolute_path, FileAccess.READ)
+	if file == null:
+		return false
+	var parser := JSON.new()
+	var parse_error := parser.parse(file.get_as_text())
+	file.close()
+	if parse_error != OK or typeof(parser.data) != TYPE_DICTIONARY:
+		return false
+	var snapshot: Dictionary = parser.data
+	for field: String in REQUIRED_ROOT_FIELDS:
+		if not snapshot.has(field):
+			return false
+	return int(snapshot.get("save_version", -1)) == SAVE_VERSION
 
 
 func _validate_snapshot(snapshot: Dictionary) -> bool:
@@ -233,7 +291,99 @@ func _validate_snapshot(snapshot: Dictionary) -> bool:
 			&"invalid_scene",
 			"The save references an invalid scene for its voyage state."
 		)
+	var nested_error := _nested_snapshot_error(snapshot)
+	if not nested_error.is_empty():
+		return _load_error(&"invalid_save", nested_error)
 	return true
+
+
+func _nested_snapshot_error(snapshot: Dictionary) -> String:
+	var ship: Dictionary = snapshot["ship_state"]
+	for field: String in ["sections", "active_statuses", "installed_upgrades"]:
+		if not ship.has(field):
+			return "Saved ship state is missing '%s'." % field
+	if (
+		typeof(ship["sections"]) != TYPE_DICTIONARY
+		or typeof(ship["active_statuses"]) != TYPE_DICTIONARY
+		or typeof(ship["installed_upgrades"]) != TYPE_ARRAY
+	):
+		return "Saved ship collections have invalid types."
+	var known_sections := [
+		"hull",
+		"mast",
+		"deck",
+		"harpoon_platform",
+		"cannons",
+		"lower_hold",
+	]
+	var sections: Dictionary = ship["sections"]
+	for section_id_variant: Variant in sections:
+		var section_id := String(section_id_variant)
+		var section_variant: Variant = sections[section_id_variant]
+		if section_id not in known_sections:
+			return "Saved ship state contains unknown section '%s'." % section_id
+		if typeof(section_variant) != TYPE_DICTIONARY:
+			return "Saved ship section '%s' must be an object." % section_id
+		var section: Dictionary = section_variant
+		for field: String in [
+			"current_health",
+			"max_health",
+			"status_effects",
+		]:
+			if not section.has(field):
+				return "Saved ship section '%s' is missing '%s'." % [
+					section_id,
+					field,
+				]
+		if typeof(section["status_effects"]) != TYPE_ARRAY:
+			return "Saved ship section '%s' has invalid statuses." % section_id
+	var active_statuses: Dictionary = ship["active_statuses"]
+	for status_id_variant: Variant in active_statuses:
+		var status_id := String(status_id_variant)
+		var status_variant: Variant = active_statuses[status_id_variant]
+		if status_id not in ["fire", "flooding"]:
+			return "Saved ship state contains unknown status '%s'." % status_id
+		if typeof(status_variant) != TYPE_DICTIONARY:
+			return "Saved ship status '%s' must be an object." % status_id
+		var status: Dictionary = status_variant
+		if not status.has("section_id") or not status.has("intensity"):
+			return "Saved ship status '%s' is incomplete." % status_id
+		if String(status["section_id"]) not in known_sections:
+			return "Saved ship status '%s' targets an unknown section." % status_id
+	for upgrade_variant: Variant in ship["installed_upgrades"]:
+		if typeof(upgrade_variant) != TYPE_STRING:
+			return "Saved ship upgrade IDs must be strings."
+
+	var crew_required := [
+		"id",
+		"name",
+		"role",
+		"health",
+		"morale",
+		"loyalty",
+		"fear_resistance",
+		"skill_level",
+		"injury_state",
+		"trauma",
+		"status",
+	]
+	for member_variant: Variant in snapshot["crew_roster"]:
+		if typeof(member_variant) != TYPE_DICTIONARY:
+			return "Saved crew records must be objects."
+		var member: Dictionary = member_variant
+		for field: String in crew_required:
+			if not member.has(field):
+				return "Saved crew record is missing '%s'." % field
+		if String(member["role"]) not in CrewManager.VALID_ROLES:
+			return "Saved crew member '%s' has an invalid role." % member["id"]
+		if String(member["injury_state"]) not in CrewManager.VALID_INJURIES:
+			return "Saved crew member '%s' has an invalid injury." % member["id"]
+		if String(member["status"]) not in CrewManager.VALID_STATUSES:
+			return "Saved crew member '%s' has an invalid status." % member["id"]
+	for boss_id_variant: Variant in snapshot["defeated_bosses"]:
+		if typeof(boss_id_variant) != TYPE_STRING:
+			return "Saved defeated boss IDs must be strings."
+	return ""
 
 
 func _apply_snapshot(snapshot: Dictionary) -> bool:
@@ -284,6 +434,7 @@ func _scene_for_voyage_state(voyage_state: StringName) -> String:
 
 
 func _write_atomic(contents: String) -> bool:
+	_recover_interrupted_save()
 	var absolute_path := ProjectSettings.globalize_path(save_path)
 	var temporary_path := absolute_path + ".tmp"
 	var backup_path := absolute_path + ".bak"

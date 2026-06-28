@@ -12,6 +12,7 @@ const SECTION_IDS := [
 @onready var status_label: Label = %ShipStatusLabel
 @onready var section_selector: OptionButton = %SectionSelector
 @onready var debug_controls: VBoxContainer = %ShipDebugControls
+@onready var debug_panel: PanelContainer = get_node("DebugPanel")
 
 var _rows: Dictionary = {}
 
@@ -35,7 +36,7 @@ func _ready() -> void:
 			String(section_id)
 		)
 
-	debug_controls.visible = GameState.debug_mode
+	debug_panel.visible = GameState.debug_mode
 	ShipManager.ship_snapshot_changed.connect(_on_snapshot_changed)
 	_refresh()
 
