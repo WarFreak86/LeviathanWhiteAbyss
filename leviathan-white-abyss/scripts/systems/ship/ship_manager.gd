@@ -249,6 +249,15 @@ func has_upgrade(upgrade_id: StringName) -> bool:
 	return upgrade_id in installed_upgrades
 
 
+func restore_from_snapshot(snapshot: Dictionary) -> void:
+	GameState.ship_state = snapshot.duplicate(true)
+	sections.clear()
+	active_statuses.clear()
+	status_definitions.clear()
+	installed_upgrades.clear()
+	_load_definitions(true)
+
+
 func _load_definitions(restore_snapshot: bool) -> void:
 	var data := JSON_DATA_LOADER.load_versioned_object(
 		DATA_PATH,

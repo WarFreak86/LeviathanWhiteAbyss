@@ -229,6 +229,13 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("Style_button")
 text = "Main Menu"
 
+[node name="SaveButton" type="Button" parent="FooterPanel/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(86, 42)
+layout_mode = 2
+theme_override_styles/normal = SubResource("Style_button")
+text = "Save"
+
 [node name="LeaveButton" type="Button" parent="FooterPanel/HBox"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(146, 42)
@@ -240,4 +247,5 @@ text = "Cast Off"
 unique_name_in_owner = true
 
 [connection signal="pressed" from="FooterPanel/HBox/MainMenuButton" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="FooterPanel/HBox/SaveButton" to="." method="_on_save_pressed"]
 [connection signal="pressed" from="FooterPanel/HBox/LeaveButton" to="." method="_on_leave_port_pressed"]

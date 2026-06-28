@@ -5,7 +5,8 @@
 3. Select **New Voyage**.
 4. Follow the placeholder route:
    **New Bedford → Charted Waters → Ship Deck → Charted Waters → New Bedford**.
-5. Confirm **Continue** and **Options** are disabled rather than failing.
+5. Confirm **Continue** enables only when a valid save file exists; **Options**
+   remains disabled rather than failing.
 6. Confirm the Output panel contains no script, scene, or missing-resource errors.
 
 The Underwater placeholder can be opened directly in the editor, but it is intentionally

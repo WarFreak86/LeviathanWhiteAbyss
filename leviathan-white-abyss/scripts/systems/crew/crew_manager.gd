@@ -150,6 +150,18 @@ func heal_all_active() -> int:
 	return healed
 
 
+func restore_from_snapshot(snapshot: Array) -> void:
+	GameState.crew_roster.clear()
+	for member_variant: Variant in snapshot:
+		if typeof(member_variant) == TYPE_DICTIONARY:
+			GameState.crew_roster.append(
+				(member_variant as Dictionary).duplicate(true)
+			)
+	roster.clear()
+	_morale_rules.clear()
+	_load_definitions(true)
+
+
 func set_member_morale(crew_id: StringName, value: float) -> bool:
 	var index := _find_member_index(crew_id)
 	if index < 0:
@@ -349,7 +361,15 @@ func _load_definitions(restore_snapshot: bool) -> void:
 			continue
 		if saved_by_id.has(crew_id):
 			_apply_saved_values(member, saved_by_id[crew_id])
+			saved_by_id.erase(crew_id)
 		roster.append(member)
+
+	for saved_variant: Variant in saved_by_id.values():
+		if typeof(saved_variant) != TYPE_DICTIONARY:
+			continue
+		var saved_member: Dictionary = saved_variant.duplicate(true)
+		if _validate_member(saved_member):
+			roster.append(saved_member)
 
 	var rules_variant: Variant = data.get("morale_rules", {})
 	if typeof(rules_variant) != TYPE_DICTIONARY:

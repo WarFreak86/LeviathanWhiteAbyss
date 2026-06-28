@@ -27,6 +27,6 @@ all five morale states, injury and death, value clamping, and Sailing/Deck UI.
   personal events are later work.
 - Food and medicine only cause low-supply penalties once those inventory keys
   exist. This avoids a permanent penalty before the port economy is built.
-- Injury treatment, panic behavior, mutiny events, and save/load are not part
-  of Phase 8.
+- Injury treatment is available at port and save/load arrived in Phase 13;
+  panic behavior and mutiny events remain later work.
 - Morale exposes mutiny risk as a hook; it does not trigger a mutiny yet.

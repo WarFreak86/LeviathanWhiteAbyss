@@ -114,6 +114,13 @@ func _on_main_menu_pressed() -> void:
 	GameState.return_to_main_menu()
 
 
+func _on_save_pressed() -> void:
+	if SaveManager.save_game(&"manual_port", true):
+		_report(true, "Voyage saved at New Bedford.")
+	else:
+		_report(false, SaveManager.last_error_message)
+
+
 func _hire_crew(crew_id: StringName, cost: int) -> bool:
 	var key := String(crew_id)
 	if not CrewManager.get_member(crew_id).is_empty():

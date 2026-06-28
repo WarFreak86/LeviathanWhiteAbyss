@@ -22,6 +22,7 @@ ShipManager="*res://scripts/systems/ship/ship_manager.gd"
 CrewManager="*res://scripts/systems/crew/crew_manager.gd"
 ObsessionManager="*res://scripts/systems/obsession/obsession_manager.gd"
 DepthManager="*res://scripts/systems/depth/depth_manager.gd"
+SaveManager="*res://scripts/save/save_manager.gd"
 
 [display]
 

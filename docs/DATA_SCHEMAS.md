@@ -714,3 +714,8 @@ Core resources:
 ## 18. Save Compatibility Rule
 
 Once a data ID appears in a save file, do not rename it. If a name must change, add migration support.
+
+The vertical-slice save uses `save_version: 1` and explicitly stores GameState,
+ship state, crew roster, inventory, story flags, defeated bosses, metadata,
+accepted hunt, and a voyage-state-approved scene path. Unsupported versions are
+rejected before live state is changed.

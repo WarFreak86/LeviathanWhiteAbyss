@@ -388,6 +388,16 @@ Before committing after a Codex task:
 - [ ] Blackfin Hunt acceptance stores a stable ID and unlocks Cast Off.
 - [ ] Sailing receives the persistent crew, inventory, and ship state.
 
+### Phase 13 save and load
+
+- [ ] Manual saves work only at port.
+- [ ] Continue enables only when a save file exists.
+- [ ] Full GameState, ship, crew, inventory, hunt, and visual state round-trip.
+- [ ] Hired crew, injuries, upgrades, and ship statuses survive loading.
+- [ ] Before/after boss autosave entry points write checkpoint reasons.
+- [ ] Missing, corrupt, old, future, and invalid-scene saves fail safely.
+- [ ] A failed load never partially mutates live state.
+
 ## 17. Bug Report Format
 
 Use this format when reporting bugs to Codex:

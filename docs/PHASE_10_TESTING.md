@@ -28,4 +28,4 @@ encounter danger, morale, hallucination frequency, atmosphere, and HUD updates.
 - Fog and palette shifts are deliberately simple prototype visuals.
 - Enemy danger currently scales the existing Deck test enemy. Future encounter
   selection should also respect each enemy's `depth_min` and `depth_max`.
-- Depth save/load and story-driven progression remain later work.
+- Phase 13 preserves Depth; story-driven progression remains later work.

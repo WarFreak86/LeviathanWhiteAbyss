@@ -29,4 +29,4 @@ hallucination.
   consumes the harpoon cooldown modifier; final degraded captain art is pending.
 - The false whale is a brief non-blocking presentation event. Phase 9 does not
   add dangerous hallucinations, false damage, or randomized unavoidable events.
-- Obsession save/load and story-driven gain/reduction events remain later work.
+- Phase 13 preserves Obsession; story-driven gain/reduction events remain later.
