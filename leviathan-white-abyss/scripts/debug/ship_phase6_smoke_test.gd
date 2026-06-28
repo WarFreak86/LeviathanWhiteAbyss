@@ -88,6 +88,11 @@ func _run() -> void:
 		_critical_hook_seen == &"reduced_sailing_speed",
 		"critical behavior hook emitted"
 	)
+	_check(
+		ShipManager.get_active_behavior_hooks().get("mast", "")
+			== "reduced_sailing_speed",
+		"critical mast hook exposed"
+	)
 
 	ShipManager.damage_section(&"mast", 999.0)
 	_check(
@@ -96,6 +101,11 @@ func _run() -> void:
 	)
 	_check(not ShipManager.is_section_operational(&"mast"), "disabled mast inoperable")
 	_check(_disabled_hook_seen == &"mast_disabled", "disabled behavior hook emitted")
+	_check(
+		ShipManager.get_active_behavior_hooks().get("mast", "")
+			== "mast_disabled",
+		"disabled mast hook exposed"
+	)
 	var ship: SailingShip = sailing_scene.get_node("PlayerShip")
 	_check(
 		is_equal_approx(ship.propulsion_efficiency, 0.2),
@@ -105,6 +115,14 @@ func _run() -> void:
 		"Interface/SailingHUD/ShipSystems/ShipStatusPanel/Margin/VBox/Grid/MastSectionLabel"
 	)
 	_check(mast_label.text.contains("disabled"), "disabled state visible in HUD")
+	var behavior_status_label: Label = sailing_scene.get_node(
+		"Interface/SailingHUD/ShipSystems/ShipStatusPanel/Margin/VBox/ShipStatusLabel"
+	)
+	await get_tree().process_frame
+	_check(
+		behavior_status_label.text.contains("mast_disabled"),
+		"active behavior hook visible in HUD"
+	)
 
 	var deck_before := float(ShipManager.get_section(&"deck")["current_health"])
 	_check(ShipManager.add_status(&"fire", &"deck"), "fire status added")
@@ -142,6 +160,10 @@ func _run() -> void:
 
 	ShipManager.damage_section(&"hull", 999.0)
 	_check(_ship_sunk_seen, "destroyed hull emits ship_sunk")
+	_check(
+		ShipManager.get_active_behavior_hooks().get("hull", "") == "ship_sunk",
+		"destroyed hull hook exposed"
+	)
 
 	if _failures.is_empty():
 		print("SHIP_PHASE6_SMOKE_TEST: PASS")

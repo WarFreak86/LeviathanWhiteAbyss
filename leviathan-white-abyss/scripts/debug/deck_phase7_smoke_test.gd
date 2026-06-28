@@ -19,6 +19,7 @@ func _run() -> void:
 	var enemy: DeckEnemy = deck.get_node("DeckEnemy")
 	var repair: DeckRepairStation = deck.get_node("DeckRepairStation")
 	var crew := deck.get_node("Crew")
+	enemy.set_physics_process(false)
 
 	_check(GameState.voyage_state == &"deck", "deck voyage context")
 	_check(crew.get_child_count() == 2, "two placeholder crew")
@@ -50,7 +51,13 @@ func _run() -> void:
 	for _frame in range(20):
 		await get_tree().physics_frame
 
-	enemy.set_physics_process(false)
+	captain.position = Vector2(70.0, 240.0)
+	Input.action_press("captain_move_left")
+	for _frame in range(30):
+		await get_tree().physics_frame
+	Input.action_release("captain_move_left")
+	_check(captain.position.x >= 64.0, "deck bounds contain captain")
+
 	enemy.global_position = captain.global_position + Vector2(34.0, -12.0)
 	var enemy_health_before := enemy.current_health
 	captain.animation_controller.set_facing(1.0)
@@ -67,7 +74,19 @@ func _run() -> void:
 	ShipManager.damage_section(&"deck", 40.0)
 	var damaged_deck := ShipManager.get_section(&"deck")
 	var damaged_health := float(damaged_deck["current_health"])
-	_check(repair.interact(captain), "repair interaction succeeds")
+	captain.global_position = Vector2(390.0, 246.0)
+	await get_tree().physics_frame
+	_check(not captain._try_interact(), "repair fails outside interaction range")
+	_check(
+		is_equal_approx(
+			float(ShipManager.get_section(&"deck")["current_health"]),
+			damaged_health
+		),
+		"out-of-range repair does not change health"
+	)
+	captain.global_position = repair.global_position + Vector2(-20.0, 0.0)
+	await get_tree().physics_frame
+	_check(captain._try_interact(), "in-range repair interaction succeeds")
 	var repaired_deck := ShipManager.get_section(&"deck")
 	_check(
 		float(repaired_deck["current_health"]) > damaged_health,

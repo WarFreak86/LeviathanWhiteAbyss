@@ -3,6 +3,9 @@ extends Sprite2D
 
 signal damage_stage_changed(previous_stage: StringName, new_stage: StringName)
 
+const JSON_DATA_LOADER := preload("res://scripts/core/json_data_loader.gd")
+const DATA_SCHEMA_VERSION := 1
+
 @export_file("*.json") var metadata_path := "res://data/ship/ship_visuals.json"
 
 var current_stage: StringName = &"base"
@@ -35,33 +38,33 @@ func refresh_from_hull() -> void:
 
 
 func _load_metadata() -> void:
-	if not FileAccess.file_exists(metadata_path):
-		push_error("Ship visual metadata is missing: %s" % metadata_path)
-		return
-	var file := FileAccess.open(metadata_path, FileAccess.READ)
-	var parsed: Variant = JSON.parse_string(file.get_as_text())
-	if typeof(parsed) != TYPE_DICTIONARY:
-		push_error("Ship visual metadata must contain a JSON object.")
-		return
-
-	var data: Dictionary = parsed
-	var stages_variant: Variant = data.get("stages", [])
-	if typeof(stages_variant) != TYPE_ARRAY:
-		push_error("Ship visual metadata is missing its stages array.")
+	var data := JSON_DATA_LOADER.load_versioned_object(
+		metadata_path,
+		DATA_SCHEMA_VERSION,
+		["ship_id", "frame_width", "frame_height", "stages"]
+	)
+	if data.is_empty():
 		return
 
-	for stage_variant: Variant in stages_variant:
-		if typeof(stage_variant) != TYPE_DICTIONARY:
-			continue
-		var stage: Dictionary = stage_variant
-		var stage_id := String(stage.get("id", ""))
-		var texture_path := String(stage.get("file", ""))
-		if stage_id.is_empty() or texture_path.is_empty():
-			continue
+	var stages := JSON_DATA_LOADER.index_records(
+		data,
+		"stages",
+		["id", "minimum_hull_ratio", "file"],
+		metadata_path
+	)
+	for stage_id_variant: Variant in stages:
+		var stage_id := String(stage_id_variant)
+		var stage: Dictionary = stages[stage_id]
+		var texture_path := String(stage["file"])
 		var loaded_texture := load(texture_path) as Texture2D
 		if loaded_texture == null:
 			push_error("Could not load ship damage texture: %s" % texture_path)
 			continue
+		stage["minimum_hull_ratio"] = clampf(
+			float(stage["minimum_hull_ratio"]),
+			0.0,
+			1.0
+		)
 		_stages.append(stage.duplicate(true))
 		_textures[stage_id] = loaded_texture
 

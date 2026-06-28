@@ -15,6 +15,8 @@ signal ship_snapshot_changed(snapshot: Dictionary)
 signal ship_sunk
 
 const DATA_PATH := "res://data/ship/ship_sections.json"
+const JSON_DATA_LOADER := preload("res://scripts/core/json_data_loader.gd")
+const DATA_SCHEMA_VERSION := 1
 
 var sections: Dictionary = {}
 var active_statuses: Dictionary = {}
@@ -192,6 +194,22 @@ func get_active_statuses() -> Dictionary:
 	return result
 
 
+func get_active_behavior_hooks() -> Dictionary:
+	var hooks: Dictionary = {}
+	for section_id_variant: Variant in sections:
+		var section_id := String(section_id_variant)
+		var section: Dictionary = sections[section_id]
+		var state := String(section.get("damage_state", "intact"))
+		var hook := ""
+		if state == "critical":
+			hook = String(section.get("critical_behavior_hook", ""))
+		elif state in ["disabled", "destroyed"]:
+			hook = String(section.get("disabled_behavior_hook", ""))
+		if not hook.is_empty():
+			hooks[section_id] = hook
+	return hooks
+
+
 func is_section_operational(section_id: StringName) -> bool:
 	var state := StringName(
 		sections.get(String(section_id), {}).get("damage_state", "destroyed")
@@ -200,29 +218,45 @@ func is_section_operational(section_id: StringName) -> bool:
 
 
 func _load_definitions(restore_snapshot: bool) -> void:
-	if not FileAccess.file_exists(DATA_PATH):
-		push_error("Ship section data is missing: %s" % DATA_PATH)
-		return
-	var file := FileAccess.open(DATA_PATH, FileAccess.READ)
-	var parsed: Variant = JSON.parse_string(file.get_as_text())
-	if typeof(parsed) != TYPE_DICTIONARY:
-		push_error("Ship section data must be a JSON object.")
+	var data := JSON_DATA_LOADER.load_versioned_object(
+		DATA_PATH,
+		DATA_SCHEMA_VERSION,
+		["sections", "status_effects"]
+	)
+	if data.is_empty():
 		return
 
-	var data: Dictionary = parsed
 	var existing_sections: Dictionary = {}
 	var existing_statuses: Dictionary = {}
 	if restore_snapshot:
 		existing_sections = GameState.ship_state.get("sections", {})
 		existing_statuses = GameState.ship_state.get("active_statuses", {})
 
-	var definitions: Array = data.get("sections", [])
-	for definition_variant: Variant in definitions:
-		if typeof(definition_variant) != TYPE_DICTIONARY:
-			continue
-		var section: Dictionary = definition_variant.duplicate(true)
-		var section_id := String(section.get("id", ""))
-		if section_id.is_empty():
+	var definitions := JSON_DATA_LOADER.index_records(
+		data,
+		"sections",
+		[
+			"id",
+			"display_name",
+			"max_health",
+			"current_health",
+			"critical_threshold",
+			"repair_cost",
+			"damage_state",
+			"status_effects",
+			"zero_health_state",
+			"critical_behavior_hook",
+			"disabled_behavior_hook",
+		],
+		DATA_PATH
+	)
+	for section_id_variant: Variant in definitions:
+		var section_id := String(section_id_variant)
+		var section: Dictionary = definitions[section_id]
+		var maximum := float(section["max_health"])
+		var critical := float(section["critical_threshold"])
+		if maximum <= 0.0 or critical < 0.0 or critical > maximum:
+			push_error("Ship section '%s' has invalid health thresholds." % section_id)
 			continue
 		if existing_sections.has(section_id):
 			var saved: Dictionary = existing_sections[section_id]
@@ -235,7 +269,26 @@ func _load_definitions(restore_snapshot: bool) -> void:
 		_update_damage_state(section)
 		sections[section_id] = section
 
-	status_definitions = data.get("status_effects", {}).duplicate(true)
+	var statuses_variant: Variant = data.get("status_effects", {})
+	if typeof(statuses_variant) != TYPE_DICTIONARY:
+		push_error("%s.status_effects must be an object." % DATA_PATH)
+		status_definitions = {}
+	else:
+		status_definitions = statuses_variant.duplicate(true)
+	for status_id_variant: Variant in status_definitions.keys():
+		var status_id := String(status_id_variant)
+		var definition_variant: Variant = status_definitions[status_id]
+		if typeof(definition_variant) != TYPE_DICTIONARY:
+			push_error("%s.status_effects.%s must be an object." % [DATA_PATH, status_id])
+			status_definitions.erase(status_id)
+			continue
+		var definition: Dictionary = definition_variant
+		if not JSON_DATA_LOADER.validate_required_fields(
+			definition,
+			["display_name", "tick_interval", "damage_per_tick"],
+			"%s.status_effects.%s" % [DATA_PATH, status_id]
+		):
+			status_definitions.erase(status_id)
 	for status_id_variant: Variant in existing_statuses:
 		var status_id := String(status_id_variant)
 		if status_definitions.has(status_id):

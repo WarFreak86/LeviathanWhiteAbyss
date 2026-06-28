@@ -11,6 +11,8 @@ const WALK := &"walk"
 const ATTACK_HARPOON := &"attack_harpoon"
 const HURT := &"hurt"
 const DEATH := &"death"
+const JSON_DATA_LOADER := preload("res://scripts/core/json_data_loader.gd")
+const DATA_SCHEMA_VERSION := 1
 
 @export_file("*.json") var metadata_path := \
 	"res://data/animation/captain_animation_data.json"
@@ -95,26 +97,42 @@ func get_facing() -> float:
 
 
 func _load_animation_metadata() -> void:
-	if not FileAccess.file_exists(metadata_path):
-		push_error("Captain animation metadata is missing: %s" % metadata_path)
+	var metadata := JSON_DATA_LOADER.load_versioned_object(
+		metadata_path,
+		DATA_SCHEMA_VERSION,
+		["character_id", "visual_variant", "animations"]
+	)
+	if metadata.is_empty():
 		return
-
-	var file := FileAccess.open(metadata_path, FileAccess.READ)
-	if file == null:
-		push_error("Captain animation metadata could not be opened: %s" % metadata_path)
-		return
-
-	var parsed: Variant = JSON.parse_string(file.get_as_text())
-	if typeof(parsed) != TYPE_DICTIONARY:
-		push_error("Captain animation metadata must contain a JSON object.")
-		return
-
-	var metadata: Dictionary = parsed
 	var animations: Variant = metadata.get("animations", {})
 	if typeof(animations) != TYPE_DICTIONARY:
 		push_error("Captain animation metadata is missing its animations object.")
 		return
-	_animation_data = animations
+	for animation_id_variant: Variant in animations:
+		var animation_id := String(animation_id_variant)
+		var data_variant: Variant = animations[animation_id_variant]
+		if typeof(data_variant) != TYPE_DICTIONARY:
+			push_error("Captain animation '%s' metadata must be an object." % animation_id)
+			continue
+		var data: Dictionary = data_variant
+		if not JSON_DATA_LOADER.validate_required_fields(
+			data,
+			["file", "frame_width", "frame_height", "frames", "fps", "loop", "pivot"],
+			"%s.animations.%s" % [metadata_path, animation_id]
+		):
+			continue
+		if (
+			int(data["frame_width"]) <= 0
+			or int(data["frame_height"]) <= 0
+			or int(data["frames"]) <= 0
+			or float(data["fps"]) <= 0.0
+		):
+			push_error("Captain animation '%s' has invalid numeric metadata." % animation_id)
+			continue
+		if typeof(data["pivot"]) != TYPE_DICTIONARY:
+			push_error("Captain animation '%s' pivot must be an object." % animation_id)
+			continue
+		_animation_data[animation_id] = data.duplicate(true)
 
 
 func _apply_metadata_to_sprite_frames() -> void:

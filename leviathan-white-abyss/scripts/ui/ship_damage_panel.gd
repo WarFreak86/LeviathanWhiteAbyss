@@ -66,19 +66,24 @@ func _refresh() -> void:
 		bar.max_value = maximum
 		bar.value = current
 
-	var active := ShipManager.get_active_statuses()
-	if active.is_empty():
-		status_label.text = "Status: clear"
-		status_label.modulate = Color(0.55, 0.65, 0.62)
-		return
-
 	var descriptions := PackedStringArray()
+	var active := ShipManager.get_active_statuses()
 	for status_id_variant: Variant in active:
 		var status_id := String(status_id_variant)
 		var status: Dictionary = active[status_id]
 		descriptions.append(
 			"%s@%s" % [status_id, status.get("section_id", "hull")]
 		)
+	var hooks := ShipManager.get_active_behavior_hooks()
+	for section_id_variant: Variant in hooks:
+		var section_id := String(section_id_variant)
+		descriptions.append("%s:%s" % [section_id, hooks[section_id]])
+
+	if descriptions.is_empty():
+		status_label.text = "Status: clear"
+		status_label.modulate = Color(0.55, 0.65, 0.62)
+		return
+
 	status_label.text = "Status: " + ", ".join(descriptions)
 	status_label.modulate = Color(0.92, 0.38, 0.24)
 
