@@ -1,3 +1,11 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+__pycache__/
+*.py[cod]
+
+# Godot editor-user folders must not be created inside the project root.
+/export_templates/
+/feature_profiles/
+/script_templates/
+/text_editor_themes/

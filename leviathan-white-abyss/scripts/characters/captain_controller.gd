@@ -6,6 +6,7 @@ signal captain_damaged(amount: float)
 signal captain_died
 signal attack_landed(target: Node)
 signal interaction_performed(target: Node)
+signal interaction_target_changed(target: Node)
 
 @export var movement_speed: float = 105.0
 @export var maximum_health: float = 100.0
@@ -27,6 +28,7 @@ var _dodge_time_remaining: float = 0.0
 var _dodge_cooldown_remaining: float = 0.0
 var _dodge_direction := Vector2.RIGHT
 var _attack_targets_hit: Dictionary = {}
+var _interaction_target: Area2D
 
 
 func _ready() -> void:
@@ -48,6 +50,7 @@ func _physics_process(delta: float) -> void:
 		_dodge_time_remaining = maxf(_dodge_time_remaining - delta, 0.0)
 		velocity = _dodge_direction * dodge_speed
 		move_and_slide()
+		_update_interaction_target()
 		return
 
 	var movement := Input.get_vector(
@@ -61,6 +64,7 @@ func _physics_process(delta: float) -> void:
 	):
 		if try_dodge(movement):
 			move_and_slide()
+			_update_interaction_target()
 			return
 
 	if (
@@ -83,6 +87,7 @@ func _physics_process(delta: float) -> void:
 		if not _debug_forced_locomotion:
 			animation_controller.set_locomotion(not movement.is_zero_approx())
 	move_and_slide()
+	_update_interaction_target()
 
 
 func take_damage(amount: float = 1.0) -> void:
@@ -105,6 +110,7 @@ func die() -> void:
 	_dead = true
 	_debug_forced_locomotion = false
 	velocity = Vector2.ZERO
+	_set_interaction_target(null)
 	animation_controller.play_death()
 	captain_died.emit()
 
@@ -150,6 +156,16 @@ func _start_dodge(input_direction: Vector2) -> void:
 
 
 func _try_interact() -> bool:
+	var candidate := _get_nearest_interaction_target()
+	if candidate == null or not candidate.has_method("interact"):
+		return false
+	var succeeded := bool(candidate.call("interact", self))
+	if succeeded:
+		interaction_performed.emit(candidate)
+	return succeeded
+
+
+func _get_nearest_interaction_target() -> Area2D:
 	var candidates := interaction_area.get_overlapping_areas()
 	candidates.sort_custom(
 		func(a: Area2D, b: Area2D) -> bool:
@@ -158,11 +174,29 @@ func _try_interact() -> bool:
 	)
 	for candidate: Area2D in candidates:
 		if candidate.has_method("interact"):
-			var succeeded := bool(candidate.call("interact", self))
-			if succeeded:
-				interaction_performed.emit(candidate)
-			return succeeded
-	return false
+			return candidate
+	return null
+
+
+func _update_interaction_target() -> void:
+	_set_interaction_target(_get_nearest_interaction_target())
+
+
+func _set_interaction_target(target: Area2D) -> void:
+	if _interaction_target == target:
+		return
+	if (
+		is_instance_valid(_interaction_target)
+		and _interaction_target.has_method("set_interaction_prompt_visible")
+	):
+		_interaction_target.call("set_interaction_prompt_visible", false)
+	_interaction_target = target
+	if (
+		is_instance_valid(_interaction_target)
+		and _interaction_target.has_method("set_interaction_prompt_visible")
+	):
+		_interaction_target.call("set_interaction_prompt_visible", true)
+	interaction_target_changed.emit(_interaction_target)
 
 
 func _on_captain_animation_started(animation_id: StringName) -> void:
@@ -182,37 +216,30 @@ func _on_attack_area_entered(area: Area2D) -> void:
 		attack_landed.emit(target)
 
 
-func _unhandled_key_input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if not debug_preview_enabled or not OS.is_debug_build():
 		return
-	if not event.is_pressed() or event.is_echo():
+	if event is InputEventKey and (event as InputEventKey).echo:
 		return
 
-	match event.physical_keycode:
-		KEY_1:
-			_dead = false
-			_debug_forced_locomotion = true
-			animation_controller.play_animation(
-				CaptainAnimationController.IDLE,
-				true
-			)
-		KEY_2:
-			_dead = false
-			_debug_forced_locomotion = true
-			animation_controller.play_animation(
-				CaptainAnimationController.WALK,
-				true
-			)
-		KEY_3:
-			_dead = false
-			_debug_forced_locomotion = false
-			animation_controller.play_animation(
-				CaptainAnimationController.ATTACK_HARPOON,
-				true
-			)
-		KEY_4:
-			take_damage()
-		KEY_5:
-			die()
-		KEY_0:
-			revive()
+	if event.is_action_pressed("debug_captain_idle"):
+		_dead = false
+		_debug_forced_locomotion = true
+		animation_controller.play_animation(CaptainAnimationController.IDLE, true)
+	elif event.is_action_pressed("debug_captain_walk"):
+		_dead = false
+		_debug_forced_locomotion = true
+		animation_controller.play_animation(CaptainAnimationController.WALK, true)
+	elif event.is_action_pressed("debug_captain_attack"):
+		_dead = false
+		_debug_forced_locomotion = false
+		animation_controller.play_animation(
+			CaptainAnimationController.ATTACK_HARPOON,
+			true
+		)
+	elif event.is_action_pressed("debug_captain_hurt"):
+		take_damage()
+	elif event.is_action_pressed("debug_captain_death"):
+		die()
+	elif event.is_action_pressed("debug_captain_revive"):
+		revive()

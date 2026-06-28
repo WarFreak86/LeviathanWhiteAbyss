@@ -14,7 +14,7 @@ deck-scale captain.
 - `file` uses Godot-native `res://` paths.
 - `pivot` is measured in source-frame pixels and anchors the captain at his boots.
 - `active_hit_frames`, `recovery_frames`, and `can_cancel_after_frame` describe
-  combat timing; Phase 4 will consume them when the Captain scene is implemented.
+  combat timing consumed by the current Captain animation controller.
 
 The clean runtime sheets remain prototype assets until the manual review notes in
 the processed captain directory are resolved.

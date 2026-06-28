@@ -11,6 +11,7 @@ signal repair_completed(section_id: StringName, amount: float)
 
 func _ready() -> void:
 	ShipManager.ship_snapshot_changed.connect(_on_ship_snapshot_changed)
+	status_label.visible = false
 	_refresh_status()
 
 
@@ -29,6 +30,10 @@ func interact(_actor: Node) -> bool:
 
 func _on_ship_snapshot_changed(_snapshot: Dictionary) -> void:
 	_refresh_status()
+
+
+func set_interaction_prompt_visible(is_visible: bool) -> void:
+	status_label.visible = is_visible
 
 
 func _refresh_status() -> void:

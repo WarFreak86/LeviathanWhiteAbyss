@@ -23,6 +23,24 @@ func _run() -> void:
 
 	_check(GameState.voyage_state == &"deck", "deck voyage context")
 	_check(crew.get_child_count() == 2, "two placeholder crew")
+	for action: StringName in [
+		&"debug_captain_idle",
+		&"debug_captain_walk",
+		&"debug_captain_attack",
+		&"debug_captain_hurt",
+		&"debug_captain_death",
+		&"debug_captain_revive",
+		&"debug_damage_deck",
+	]:
+		_check(InputMap.has_action(action), "debug action %s exists" % action)
+	_check(
+		_action_has_physical_key(&"debug_damage_deck", KEY_F6),
+		"F6 maps to debug deck damage"
+	)
+	_check(
+		_action_has_physical_key(&"debug_captain_idle", KEY_1),
+		"1 maps to captain idle preview"
+	)
 	_check(
 		captain.animation_controller.current_animation
 			== CaptainAnimationController.IDLE,
@@ -33,6 +51,20 @@ func _run() -> void:
 			== CanvasItem.TEXTURE_FILTER_NEAREST,
 		"captain sprite uses nearest filtering"
 	)
+
+	var debug_damage_before := float(
+		ShipManager.get_section(&"deck")["current_health"]
+	)
+	var debug_damage_event := InputEventAction.new()
+	debug_damage_event.action = &"debug_damage_deck"
+	debug_damage_event.pressed = true
+	deck._unhandled_input(debug_damage_event)
+	_check(
+		float(ShipManager.get_section(&"deck")["current_health"])
+			== debug_damage_before - 25.0,
+		"debug damage action reaches Deck"
+	)
+	ShipManager.repair_section(&"deck", 999.0)
 
 	var start_x := captain.position.x
 	Input.action_press("captain_move_left")
@@ -76,6 +108,7 @@ func _run() -> void:
 	var damaged_health := float(damaged_deck["current_health"])
 	captain.global_position = Vector2(390.0, 246.0)
 	await get_tree().physics_frame
+	_check(not repair.status_label.visible, "repair prompt hidden out of range")
 	_check(not captain._try_interact(), "repair fails outside interaction range")
 	_check(
 		is_equal_approx(
@@ -85,7 +118,9 @@ func _run() -> void:
 		"out-of-range repair does not change health"
 	)
 	captain.global_position = repair.global_position + Vector2(-20.0, 0.0)
-	await get_tree().physics_frame
+	for _frame in range(2):
+		await get_tree().physics_frame
+	_check(repair.status_label.visible, "repair prompt visible in range")
 	_check(captain._try_interact(), "in-range repair interaction succeeds")
 	var repaired_deck := ShipManager.get_section(&"deck")
 	_check(
@@ -116,3 +151,13 @@ func _run() -> void:
 func _check(condition: bool, label: String) -> void:
 	if not condition:
 		_failures.append(label)
+
+
+func _action_has_physical_key(action: StringName, keycode: Key) -> bool:
+	for event: InputEvent in InputMap.action_get_events(action):
+		if (
+			event is InputEventKey
+			and (event as InputEventKey).physical_keycode == keycode
+		):
+			return true
+	return false

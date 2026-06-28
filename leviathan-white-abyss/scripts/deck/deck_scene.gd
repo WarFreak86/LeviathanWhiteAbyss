@@ -16,10 +16,12 @@ func _on_return_to_sailing_pressed() -> void:
 	GameState.change_voyage_state(&"sailing", GameState.SAILING_SCENE)
 
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	if not GameState.debug_mode or not event.is_pressed() or event.is_echo():
+func _unhandled_input(event: InputEvent) -> void:
+	if not GameState.debug_mode:
 		return
-	if event.physical_keycode == KEY_F6:
+	if event is InputEventKey and (event as InputEventKey).echo:
+		return
+	if event.is_action_pressed("debug_damage_deck"):
 		ShipManager.damage_section(&"deck", 25.0)
 
 

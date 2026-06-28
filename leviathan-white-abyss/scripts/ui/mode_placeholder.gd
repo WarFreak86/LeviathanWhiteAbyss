@@ -20,7 +20,7 @@ extends Control
 func _ready() -> void:
 	heading_label.text = heading
 	description_label.text = description
-	state_label.text = "Phase 1 shell  •  %s  •  %s" % [
+	state_label.text = "Prototype shell  •  %s  •  %s" % [
 		GameState.current_region,
 		GameState.voyage_state,
 	]
