@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "character_id": "captain",
+  "visual_variant": "captain_act_1",
+  "scale_profile": "detailed_deck_sprite",
+  "asset_status": "prototype_processed",
+  "manual_art_review_required": true,
+  "processing_report": "res://assets/art/characters/captain/processed/captain_processing_report.json",
+  "animations": {
+    "idle": {
+      "source_file": "res://assets/art/characters/captain/spritesheets/captain_idle.png",
+      "file": "res://assets/art/characters/captain/processed/captain_idle_clean.png",
+      "frame_width": 128,
+      "frame_height": 160,
+      "frames": 4,
+      "fps": 5,
+      "loop": true,
+      "pivot": {
+        "x": 64,
+        "y": 150
+      }
+    },
+    "walk": {
+      "source_file": "res://assets/art/characters/captain/spritesheets/captain_walk.png",
+      "file": "res://assets/art/characters/captain/processed/captain_walk_clean.png",
+      "frame_width": 128,
+      "frame_height": 160,
+      "frames": 6,
+      "fps": 8,
+      "loop": true,
+      "pivot": {
+        "x": 64,
+        "y": 150
+      }
+    },
+    "attack_harpoon": {
+      "source_file": "res://assets/art/characters/captain/spritesheets/captain_attack_harpoon.png",
+      "file": "res://assets/art/characters/captain/processed/captain_attack_harpoon_clean.png",
+      "frame_width": 192,
+      "frame_height": 160,
+      "frames": 6,
+      "fps": 10,
+      "loop": false,
+      "pivot": {
+        "x": 72,
+        "y": 150
+      },
+      "active_hit_frames": [
+        2,
+        3
+      ],
+      "recovery_frames": [
+        4,
+        5
+      ],
+      "can_cancel_after_frame": 5
+    }
+  }
+}

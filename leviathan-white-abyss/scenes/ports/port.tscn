@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/mode_placeholder.tscn" id="1_mode"]
+
+[node name="Port" instance=ExtResource("1_mode")]
+mode_id = &"port"
+heading = "New Bedford"
+description = "The harbor shell is ready. Crew hiring, repairs, supplies, upgrades, and the Blackfin hunt board will be added in later contained phases."
+primary_label = "Leave for Charted Waters"
+primary_state = &"sailing"
+primary_scene = "res://scenes/sailing/sailing.tscn"

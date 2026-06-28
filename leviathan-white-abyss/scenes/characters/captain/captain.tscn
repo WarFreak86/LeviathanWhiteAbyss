@@ -1,0 +1,72 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/captain_controller.gd" id="1_controller"]
+[ext_resource type="SpriteFrames" path="res://scenes/characters/captain/captain_sprite_frames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scripts/animation/captain_animation_controller.gd" id="3_animation"]
+
+[sub_resource type="RectangleShape2D" id="Shape_body"]
+size = Vector2(34, 66)
+
+[sub_resource type="RectangleShape2D" id="Shape_hurtbox"]
+size = Vector2(48, 128)
+
+[sub_resource type="RectangleShape2D" id="Shape_attack"]
+size = Vector2(82, 30)
+
+[sub_resource type="CircleShape2D" id="Shape_interaction"]
+radius = 28.0
+
+[node name="Captain" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_controller")
+
+[node name="CaptainSprite" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+centered = false
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -33)
+shape = SubResource("Shape_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -70)
+collision_layer = 2
+collision_mask = 4
+monitoring = false
+monitorable = true
+
+[node name="HurtCollision" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("Shape_hurtbox")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(58, -70)
+collision_layer = 4
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="AttackCollision" type="CollisionShape2D" parent="AttackHitbox"]
+unique_name_in_owner = true
+shape = SubResource("Shape_attack")
+disabled = true
+
+[node name="InteractionArea" type="Area2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -24)
+collision_layer = 0
+collision_mask = 8
+monitoring = true
+monitorable = false
+
+[node name="InteractionCollision" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("Shape_interaction")
+
+[node name="AnimationStateController" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3_animation")

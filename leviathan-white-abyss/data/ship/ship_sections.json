@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "hull",
+      "display_name": "Hull",
+      "max_health": 200.0,
+      "current_health": 200.0,
+      "critical_threshold": 40.0,
+      "repair_cost": {
+        "wood": 5,
+        "rope": 1
+      },
+      "damage_state": "intact",
+      "status_effects": [],
+      "zero_health_state": "destroyed",
+      "critical_behavior_hook": "hull_leak_risk",
+      "disabled_behavior_hook": "ship_sunk"
+    },
+    {
+      "id": "mast",
+      "display_name": "Mast",
+      "max_health": 120.0,
+      "current_health": 120.0,
+      "critical_threshold": 30.0,
+      "repair_cost": {
+        "wood": 3,
+        "rope": 3
+      },
+      "damage_state": "intact",
+      "status_effects": [],
+      "zero_health_state": "disabled",
+      "critical_behavior_hook": "reduced_sailing_speed",
+      "disabled_behavior_hook": "mast_disabled"
+    },
+    {
+      "id": "deck",
+      "display_name": "Deck",
+      "max_health": 140.0,
+      "current_health": 140.0,
+      "critical_threshold": 35.0,
+      "repair_cost": {
+        "wood": 4,
+        "rope": 1
+      },
+      "damage_state": "intact",
+      "status_effects": [],
+      "zero_health_state": "destroyed",
+      "critical_behavior_hook": "deck_hazard_risk",
+      "disabled_behavior_hook": "deck_breach"
+    },
+    {
+      "id": "harpoon_platform",
+      "display_name": "Harpoon",
+      "max_health": 90.0,
+      "current_health": 90.0,
+      "critical_threshold": 25.0,
+      "repair_cost": {
+        "wood": 2,
+        "rope": 2,
+        "iron": 1
+      },
+      "damage_state": "intact",
+      "status_effects": [],
+      "zero_health_state": "disabled",
+      "critical_behavior_hook": "harpoon_reload_penalty",
+      "disabled_behavior_hook": "harpoon_disabled"
+    },
+    {
+      "id": "cannons",
+      "display_name": "Cannons",
+      "max_health": 100.0,
+      "current_health": 100.0,
+      "critical_threshold": 25.0,
+      "repair_cost": {
+        "wood": 2,
+        "iron": 3
+      },
+      "damage_state": "intact",
+      "status_effects": [],
+      "zero_health_state": "disabled",
+      "critical_behavior_hook": "cannon_reload_penalty",
+      "disabled_behavior_hook": "cannons_disabled"
+    },
+    {
+      "id": "lower_hold",
+      "display_name": "Lower Hold",
+      "max_health": 130.0,
+      "current_health": 130.0,
+      "critical_threshold": 30.0,
+      "repair_cost": {
+        "wood": 4,
+        "rope": 1
+      },
+      "damage_state": "intact",
+      "status_effects": [],
+      "zero_health_state": "destroyed",
+      "critical_behavior_hook": "supply_loss_risk",
+      "disabled_behavior_hook": "hold_breached"
+    }
+  ],
+  "status_effects": {
+    "fire": {
+      "display_name": "Fire",
+      "tick_interval": 1.0,
+      "damage_per_tick": 3.0
+    },
+    "flooding": {
+      "display_name": "Flooding",
+      "tick_interval": 1.5,
+      "damage_per_tick": 2.0
+    }
+  }
+}

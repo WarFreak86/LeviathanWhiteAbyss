@@ -1,0 +1,99 @@
+extends Node
+
+const DECK_SCENE := preload("res://scenes/deck/deck.tscn")
+
+var _failures: Array[String] = []
+
+
+func _ready() -> void:
+	call_deferred("_run")
+
+
+func _run() -> void:
+	ShipManager.reset_ship()
+	var deck := DECK_SCENE.instantiate()
+	add_child(deck)
+	await get_tree().physics_frame
+
+	var captain: CaptainController = deck.get_node("Captain")
+	var enemy: DeckEnemy = deck.get_node("DeckEnemy")
+	var repair: DeckRepairStation = deck.get_node("DeckRepairStation")
+	var crew := deck.get_node("Crew")
+
+	_check(GameState.voyage_state == &"deck", "deck voyage context")
+	_check(crew.get_child_count() == 2, "two placeholder crew")
+	_check(
+		captain.animation_controller.current_animation
+			== CaptainAnimationController.IDLE,
+		"captain starts idle"
+	)
+	_check(
+		captain.animation_controller.animated_sprite.texture_filter
+			== CanvasItem.TEXTURE_FILTER_NEAREST,
+		"captain sprite uses nearest filtering"
+	)
+
+	var start_x := captain.position.x
+	Input.action_press("captain_move_left")
+	for _frame in range(8):
+		await get_tree().physics_frame
+	Input.action_release("captain_move_left")
+	_check(captain.position.x < start_x, "captain moves on deck")
+	_check(
+		captain.animation_controller.current_animation
+			== CaptainAnimationController.WALK,
+		"walk animation responds to movement"
+	)
+
+	_check(captain.try_dodge(Vector2.LEFT), "dodge input accepted")
+	_check(captain.is_dodging(), "basic dodge activates")
+	for _frame in range(20):
+		await get_tree().physics_frame
+
+	enemy.set_physics_process(false)
+	enemy.global_position = captain.global_position + Vector2(34.0, -12.0)
+	var enemy_health_before := enemy.current_health
+	captain.animation_controller.set_facing(1.0)
+	captain.animation_controller.play_attack()
+	for _frame in range(70):
+		await get_tree().physics_frame
+	_check(enemy.current_health < enemy_health_before, "harpoon damages boarder")
+	_check(
+		captain.animation_controller.current_animation
+			== CaptainAnimationController.IDLE,
+		"harpoon returns to idle"
+	)
+
+	ShipManager.damage_section(&"deck", 40.0)
+	var damaged_deck := ShipManager.get_section(&"deck")
+	var damaged_health := float(damaged_deck["current_health"])
+	_check(repair.interact(captain), "repair interaction succeeds")
+	var repaired_deck := ShipManager.get_section(&"deck")
+	_check(
+		float(repaired_deck["current_health"]) > damaged_health,
+		"repair restores deck health"
+	)
+
+	var captain_health_before := captain.current_health
+	var deck_health_before := float(repaired_deck["current_health"])
+	enemy.perform_attack()
+	_check(captain.current_health < captain_health_before, "enemy damages captain")
+	_check(
+		float(ShipManager.get_section(&"deck")["current_health"])
+			< deck_health_before,
+		"enemy damages ship deck"
+	)
+
+	ShipManager.reset_ship()
+	if _failures.is_empty():
+		print("DECK_PHASE7_SMOKE_TEST: PASS")
+		get_tree().quit(0)
+		return
+	for failure in _failures:
+		push_error("DECK_PHASE7_SMOKE_TEST: %s" % failure)
+	get_tree().quit(1)
+
+
+func _check(condition: bool, label: String) -> void:
+	if not condition:
+		_failures.append(label)

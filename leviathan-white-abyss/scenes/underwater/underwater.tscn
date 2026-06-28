@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/mode_placeholder.tscn" id="1_mode"]
+
+[node name="Underwater" instance=ExtResource("1_mode")]
+mode_id = &"underwater"
+heading = "The White Abyss"
+description = "Underwater play is represented only by this placeholder. It remains out of scope until sailing, deck combat, and harpoon combat are stable."

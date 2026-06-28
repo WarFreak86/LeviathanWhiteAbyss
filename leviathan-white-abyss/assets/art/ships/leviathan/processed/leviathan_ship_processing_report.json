@@ -1,0 +1,76 @@
+{
+  "pipeline_version": 1,
+  "frame_width": 160,
+  "frame_height": 96,
+  "shared_scale": 0.10290237,
+  "anchor": {
+    "x": 80,
+    "y": 94
+  },
+  "stages": {
+    "base": {
+      "source_file": "res://assets/art/ships/leviathan/source/leviathan_ship_base.png",
+      "transparent_source_file": "res://assets/art/ships/leviathan/spritesheets/leviathan_ship_base.png",
+      "output_file": "res://assets/art/ships/leviathan/processed/leviathan_ship_base_clean.png",
+      "source_bbox": [
+        85,
+        14,
+        1583,
+        900
+      ],
+      "output_size": [
+        160,
+        96
+      ],
+      "opaque_pixels": 7812
+    },
+    "light_damage": {
+      "source_file": "res://assets/art/ships/leviathan/source/leviathan_ship_light_damage.png",
+      "transparent_source_file": "res://assets/art/ships/leviathan/spritesheets/leviathan_ship_light_damage.png",
+      "output_file": "res://assets/art/ships/leviathan/processed/leviathan_ship_light_damage_clean.png",
+      "source_bbox": [
+        160,
+        33,
+        1616,
+        913
+      ],
+      "output_size": [
+        160,
+        96
+      ],
+      "opaque_pixels": 7578
+    },
+    "heavy_damage": {
+      "source_file": "res://assets/art/ships/leviathan/source/leviathan_ship_heavy_damage.png",
+      "transparent_source_file": "res://assets/art/ships/leviathan/spritesheets/leviathan_ship_heavy_damage.png",
+      "output_file": "res://assets/art/ships/leviathan/processed/leviathan_ship_heavy_damage_clean.png",
+      "source_bbox": [
+        115,
+        13,
+        1589,
+        898
+      ],
+      "output_size": [
+        160,
+        96
+      ],
+      "opaque_pixels": 7444
+    },
+    "critical_damage": {
+      "source_file": "res://assets/art/ships/leviathan/source/leviathan_ship_critical_damage.png",
+      "transparent_source_file": "res://assets/art/ships/leviathan/spritesheets/leviathan_ship_critical_damage.png",
+      "output_file": "res://assets/art/ships/leviathan/processed/leviathan_ship_critical_damage_clean.png",
+      "source_bbox": [
+        105,
+        16,
+        1621,
+        892
+      ],
+      "output_size": [
+        160,
+        96
+      ],
+      "opaque_pixels": 6519
+    }
+  }
+}

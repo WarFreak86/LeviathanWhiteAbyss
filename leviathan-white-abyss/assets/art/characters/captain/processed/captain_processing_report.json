@@ -1,0 +1,438 @@
+{
+  "pipeline_version": 1,
+  "background_detection": {
+    "minimum_channel": 215,
+    "maximum_chroma": 22,
+    "minimum_candidate_neighbors": 4
+  },
+  "animations": {
+    "idle": {
+      "source_file": "leviathan-white-abyss/assets/art/characters/captain/source/ChatGPT Image Jun 27, 2026, 11_41_20 AM (1).png",
+      "transparent_source_file": "leviathan-white-abyss/assets/art/characters/captain/spritesheets/captain_idle.png",
+      "output_file": "leviathan-white-abyss/assets/art/characters/captain/processed/captain_idle_clean.png",
+      "frame_count": 4,
+      "frame_width": 128,
+      "frame_height": 160,
+      "pivot": {
+        "x": 64,
+        "y": 150
+      },
+      "desired_scale": 0.221519,
+      "fitting_scale": 0.234548,
+      "applied_scale": 0.221519,
+      "extraction": {
+        "detected_components": 4,
+        "substantial_components": 4,
+        "fused_component_split": null,
+        "extracted_frames": [
+          {
+            "source_bbox": [
+              146,
+              42,
+              497,
+              679
+            ],
+            "content_pixels": 123815
+          },
+          {
+            "source_bbox": [
+              663,
+              42,
+              1011,
+              679
+            ],
+            "content_pixels": 123061
+          },
+          {
+            "source_bbox": [
+              1139,
+              47,
+              1482,
+              679
+            ],
+            "content_pixels": 121314
+          },
+          {
+            "source_bbox": [
+              1617,
+              42,
+              1955,
+              679
+            ],
+            "content_pixels": 121419
+          }
+        ]
+      },
+      "frames": [
+        {
+          "bbox": [
+            0,
+            0,
+            351,
+            637
+          ],
+          "body_top": 0,
+          "baseline_y": 631,
+          "body_height": 632,
+          "anchor_x": 156,
+          "opaque_pixels": 123815
+        },
+        {
+          "bbox": [
+            0,
+            0,
+            348,
+            637
+          ],
+          "body_top": 0,
+          "baseline_y": 631,
+          "body_height": 632,
+          "anchor_x": 155,
+          "opaque_pixels": 123061
+        },
+        {
+          "bbox": [
+            0,
+            0,
+            343,
+            632
+          ],
+          "body_top": 0,
+          "baseline_y": 626,
+          "body_height": 627,
+          "anchor_x": 154,
+          "opaque_pixels": 121314
+        },
+        {
+          "bbox": [
+            0,
+            0,
+            338,
+            637
+          ],
+          "body_top": 0,
+          "baseline_y": 631,
+          "body_height": 632,
+          "anchor_x": 149,
+          "opaque_pixels": 121419
+        }
+      ]
+    },
+    "walk": {
+      "source_file": "leviathan-white-abyss/assets/art/characters/captain/source/ChatGPT Image Jun 27, 2026, 11_41_20 AM (2).png",
+      "transparent_source_file": "leviathan-white-abyss/assets/art/characters/captain/spritesheets/captain_walk.png",
+      "output_file": "leviathan-white-abyss/assets/art/characters/captain/processed/captain_walk_clean.png",
+      "frame_count": 6,
+      "frame_width": 128,
+      "frame_height": 160,
+      "pivot": {
+        "x": 64,
+        "y": 150
+      },
+      "desired_scale": 0.249554,
+      "fitting_scale": 0.263815,
+      "applied_scale": 0.249554,
+      "extraction": {
+        "detected_components": 6,
+        "substantial_components": 6,
+        "fused_component_split": null,
+        "extracted_frames": [
+          {
+            "source_bbox": [
+              83,
+              79,
+              326,
+              640
+            ],
+            "content_pixels": 92538
+          },
+          {
+            "source_bbox": [
+              409,
+              84,
+              705,
+              644
+            ],
+            "content_pixels": 97101
+          },
+          {
+            "source_bbox": [
+              763,
+              83,
+              1068,
+              645
+            ],
+            "content_pixels": 94296
+          },
+          {
+            "source_bbox": [
+              1124,
+              89,
+              1417,
+              648
+            ],
+            "content_pixels": 90726
+          },
+          {
+            "source_bbox": [
+              1466,
+              91,
+              1765,
+              648
+            ],
+            "content_pixels": 91391
+          },
+          {
+            "source_bbox": [
+              1788,
+              97,
+              2104,
+              648
+            ],
+            "content_pixels": 88430
+          }
+        ]
+      },
+      "frames": [
+        {
+          "bbox": [
+            0,
+            0,
+            243,
+            561
+          ],
+          "body_top": 0,
+          "baseline_y": 560,
+          "body_height": 561,
+          "anchor_x": 124,
+          "opaque_pixels": 92538
+        },
+        {
+          "bbox": [
+            0,
+            0,
+            296,
+            560
+          ],
+          "body_top": 0,
+          "baseline_y": 559,
+          "body_height": 560,
+          "anchor_x": 138,
+          "opaque_pixels": 97101
+        },
+        {
+          "bbox": [
+            0,
+            0,
+            305,
+            562
+          ],
+          "body_top": 0,
+          "baseline_y": 561,
+          "body_height": 562,
+          "anchor_x": 139,
+          "opaque_pixels": 94296
+        },
+        {
+          "bbox": [
+            0,
+            0,
+            293,
+            559
+          ],
+          "body_top": 0,
+          "baseline_y": 558,
+          "body_height": 559,
+          "anchor_x": 139,
+          "opaque_pixels": 90726
+        },
+        {
+          "bbox": [
+            0,
+            0,
+            299,
+            557
+          ],
+          "body_top": 1,
+          "baseline_y": 556,
+          "body_height": 556,
+          "anchor_x": 137,
+          "opaque_pixels": 91391
+        },
+        {
+          "bbox": [
+            0,
+            0,
+            316,
+            551
+          ],
+          "body_top": 0,
+          "baseline_y": 550,
+          "body_height": 551,
+          "anchor_x": 153,
+          "opaque_pixels": 88430
+        }
+      ]
+    },
+    "attack_harpoon": {
+      "source_file": "leviathan-white-abyss/assets/art/characters/captain/source/ChatGPT Image Jun 27, 2026, 11_41_20 AM (3).png",
+      "transparent_source_file": "leviathan-white-abyss/assets/art/characters/captain/spritesheets/captain_attack_harpoon.png",
+      "output_file": "leviathan-white-abyss/assets/art/characters/captain/processed/captain_attack_harpoon_clean.png",
+      "frame_count": 6,
+      "frame_width": 192,
+      "frame_height": 160,
+      "pivot": {
+        "x": 72,
+        "y": 150
+      },
+      "desired_scale": 0.305011,
+      "fitting_scale": 0.299595,
+      "applied_scale": 0.299595,
+      "extraction": {
+        "detected_components": 5,
+        "substantial_components": 5,
+        "fused_component_split": {
+          "component_id": 3,
+          "expected_boundary": 1448,
+          "applied_split_x": 1487
+        },
+        "extracted_frames": [
+          {
+            "source_bbox": [
+              36,
+              160,
+              287,
+              626
+            ],
+            "content_pixels": 66679
+          },
+          {
+            "source_bbox": [
+              321,
+              120,
+              587,
+              615
+            ],
+            "content_pixels": 60504
+          },
+          {
+            "source_bbox": [
+              676,
+              236,
+              1098,
+              611
+            ],
+            "content_pixels": 58191
+          },
+          {
+            "source_bbox": [
+              1045,
+              228,
+              1487,
+              612
+            ],
+            "content_pixels": 56558
+          },
+          {
+            "source_bbox": [
+              1487,
+              170,
+              1782,
+              612
+            ],
+            "content_pixels": 62306
+          },
+          {
+            "source_bbox": [
+              1802,
+              218,
+              2158,
+              615
+            ],
+            "content_pixels": 55875
+          }
+        ]
+      },
+      "frames": [
+        {
+          "bbox": [
+            0,
+            0,
+            251,
+            466
+          ],
+          "body_top": 0,
+          "baseline_y": 458,
+          "body_height": 459,
+          "anchor_x": 109,
+          "opaque_pixels": 66679
+        },
+        {
+          "bbox": [
+            0,
+            0,
+            266,
+            495
+          ],
+          "body_top": 4,
+          "baseline_y": 494,
+          "body_height": 491,
+          "anchor_x": 155,
+          "opaque_pixels": 60504
+        },
+        {
+          "bbox": [
+            0,
+            0,
+            422,
+            375
+          ],
+          "body_top": 1,
+          "baseline_y": 374,
+          "body_height": 374,
+          "anchor_x": 135,
+          "opaque_pixels": 58191
+        },
+        {
+          "bbox": [
+            0,
+            0,
+            442,
+            384
+          ],
+          "body_top": 1,
+          "baseline_y": 383,
+          "body_height": 383,
+          "anchor_x": 161,
+          "opaque_pixels": 56558
+        },
+        {
+          "bbox": [
+            0,
+            0,
+            295,
+            442
+          ],
+          "body_top": 1,
+          "baseline_y": 441,
+          "body_height": 441,
+          "anchor_x": 112,
+          "opaque_pixels": 62306
+        },
+        {
+          "bbox": [
+            0,
+            0,
+            356,
+            397
+          ],
+          "body_top": 0,
+          "baseline_y": 396,
+          "body_height": 397,
+          "anchor_x": 134,
+          "opaque_pixels": 55875
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "ship_id": "leviathan",
+  "frame_width": 160,
+  "frame_height": 96,
+  "source_orientation": "side_view_bow_left",
+  "sailing_rotation_degrees": 90.0,
+  "stages": [
+    {
+      "id": "base",
+      "minimum_hull_ratio": 0.85,
+      "file": "res://assets/art/ships/leviathan/processed/leviathan_ship_base_clean.png"
+    },
+    {
+      "id": "light_damage",
+      "minimum_hull_ratio": 0.6,
+      "file": "res://assets/art/ships/leviathan/processed/leviathan_ship_light_damage_clean.png"
+    },
+    {
+      "id": "heavy_damage",
+      "minimum_hull_ratio": 0.21,
+      "file": "res://assets/art/ships/leviathan/processed/leviathan_ship_heavy_damage_clean.png"
+    },
+    {
+      "id": "critical_damage",
+      "minimum_hull_ratio": 0.0,
+      "file": "res://assets/art/ships/leviathan/processed/leviathan_ship_critical_damage_clean.png"
+    }
+  ]
+}
