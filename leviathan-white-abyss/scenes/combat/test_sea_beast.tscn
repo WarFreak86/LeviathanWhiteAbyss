@@ -1,0 +1,55 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/test_sea_beast.gd" id="1_beast"]
+[ext_resource type="Script" path="res://scripts/combat/sea_beast_hurtbox.gd" id="2_hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/sea_beast_weak_point.gd" id="3_weak"]
+
+[sub_resource type="CircleShape2D" id="Shape_body"]
+radius = 27.0
+
+[sub_resource type="CircleShape2D" id="Shape_weak"]
+radius = 9.0
+
+[node name="TestSeaBeast" type="CharacterBody2D"]
+script = ExtResource("1_beast")
+target_path = NodePath("../../PlayerShip")
+
+[node name="BodyVisual" type="Polygon2D" parent="."]
+unique_name_in_owner = true
+polygon = PackedVector2Array(-55, -8, -29, -25, 12, -28, 43, -16, 63, -31, 58, -7, 72, 5, 48, 9, 28, 25, -14, 28, -43, 15, -65, 19, -55, 5)
+color = Color(0.19, 0.27, 0.28, 1)
+
+[node name="Scar" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-24, -18, -11, -7, -20, 2, -8, 14)
+color = Color(0.44, 0.22, 0.18, 0.8)
+
+[node name="Eye" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(20, 5, 26, 1, 31, 5, 25, 9)
+color = Color(0.8, 0.72, 0.45, 1)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("2_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("Shape_body")
+
+[node name="WeakPoint" type="Area2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(42, 2)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("3_weak")
+
+[node name="WeakPointVisual" type="Polygon2D" parent="WeakPoint"]
+polygon = PackedVector2Array(-7, -6, 1, -9, 8, -2, 5, 7, -4, 8, -9, 1)
+color = Color(0.62, 0.31, 0.2, 0.85)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WeakPoint"]
+shape = SubResource("Shape_weak")

@@ -368,6 +368,16 @@ Before committing after a Codex task:
 - [ ] Sailing palette and fog respond and remain reversible.
 - [ ] Sailing and Deck HUDs display the current Depth tier.
 
+### Phase 11 ship harpoon
+
+- [ ] Ship cannon follows aim direction and fires a projectile.
+- [ ] Harpoon attaches only to beast hurtboxes or weak points.
+- [ ] Weak-point impacts deal increased damage.
+- [ ] Tether line, tension gauge, damage over time, cutting, and breaking work.
+- [ ] Cooldown and disabled harpoon-platform checks prevent invalid firing.
+- [ ] Test beast can move, damage the hull, retreat, and die.
+- [ ] `F7` safely spawns one active test beast.
+
 ## 17. Bug Report Format
 
 Use this format when reporting bugs to Codex:

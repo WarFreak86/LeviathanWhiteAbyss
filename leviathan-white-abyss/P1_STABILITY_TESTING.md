@@ -51,11 +51,8 @@ These are intentionally not implemented by this stability pass:
 
 - New Bedford economy, hiring, upgrades, hunt board, and complete port loop
 - Versioned save/load and Continue
-- Ship-mounted harpoon combat and a test beast
 - Blackfin Saint tracking, boss phases, deck breach, rewards, and return loop
-- Crew roster, morale, panic, injury, and assignment systems
-- Obsession gameplay effects and hallucinations
-- Depth atmosphere and danger integration
+- Crew assignments, panic behavior, and treatment beyond the current roster
 - Per-section production damage visuals beyond the current four hull stages
 - Dedicated top-down or three-quarter sailing ship art
 - Final manually cleaned captain and ship production art

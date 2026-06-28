@@ -60,6 +60,6 @@ hooks are exposed and visible in the ship HUD.
 
 - Splitting captain health/combat/interaction into components should happen with
   the next captain-combat expansion, not as a standalone rewrite.
-- Actual consumers for harpoon platform, cannons, lower hold, and deck hooks
-  remain blocked by those missing gameplay systems.
+- Actual consumers for cannons and lower-hold hooks remain blocked by those
+  missing gameplay systems. Phase 11 now consumes the harpoon-platform hook.
 - Dedicated top-down ship art and final manual captain cleanup remain art tasks.

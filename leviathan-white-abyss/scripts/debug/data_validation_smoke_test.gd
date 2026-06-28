@@ -88,6 +88,55 @@ func _run() -> void:
 		"res://data/depth/depth_tiers.json"
 	)
 	_check(depth_tiers.size() == 6, "six depth tiers indexed")
+	var harpoon_data := _check_versioned_data(
+		"res://data/combat/ship_harpoon.json",
+		["weapons"]
+	)
+	var harpoon_weapons := JSON_DATA_LOADER.index_records(
+		harpoon_data,
+		"weapons",
+		[
+			"id",
+			"projectile_speed",
+			"impact_damage",
+			"weak_point_multiplier",
+			"damage_over_time",
+			"cooldown",
+			"maximum_line_length",
+			"line_break_tension",
+			"minimum_damage_tension",
+		],
+		"res://data/combat/ship_harpoon.json"
+	)
+	_check(
+		harpoon_weapons.has("leviathan_harpoon_cannon"),
+		"ship harpoon weapon indexed"
+	)
+	var sea_beast_data := _check_versioned_data(
+		"res://data/enemies/sea_beasts.json",
+		["sea_beasts"]
+	)
+	var sea_beasts := JSON_DATA_LOADER.index_records(
+		sea_beast_data,
+		"sea_beasts",
+		[
+			"id",
+			"name",
+			"max_health",
+			"movement_speed",
+			"attack_range",
+			"attack_cooldown",
+			"hull_damage",
+			"retreat_health_ratio",
+			"depth_min",
+			"depth_max",
+		],
+		"res://data/enemies/sea_beasts.json"
+	)
+	_check(
+		sea_beasts.has("charted_waters_test_beast"),
+		"test sea beast indexed"
+	)
 	var enemy_data := _check_versioned_data(
 		"res://data/enemies/deck_enemies.json",
 		["enemies"]

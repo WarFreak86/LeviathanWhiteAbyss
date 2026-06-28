@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "weapons": [
+    {
+      "id": "leviathan_harpoon_cannon",
+      "projectile_speed": 460.0,
+      "impact_damage": 12.0,
+      "weak_point_multiplier": 2.0,
+      "damage_over_time": 3.0,
+      "cooldown": 1.8,
+      "maximum_line_length": 340.0,
+      "line_break_tension": 1.15,
+      "minimum_damage_tension": 0.25
+    }
+  ]
+}

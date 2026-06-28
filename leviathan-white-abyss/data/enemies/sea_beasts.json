@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "sea_beasts": [
+    {
+      "id": "charted_waters_test_beast",
+      "name": "Scarback",
+      "max_health": 48.0,
+      "movement_speed": 34.0,
+      "attack_range": 105.0,
+      "attack_cooldown": 1.8,
+      "hull_damage": 8.0,
+      "retreat_health_ratio": 0.16,
+      "depth_min": 0,
+      "depth_max": 5
+    }
+  ]
+}

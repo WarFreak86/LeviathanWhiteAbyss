@@ -25,8 +25,8 @@ hallucination.
 
 ## Phase 9 boundaries
 
-- The cooldown, hallucination chance, and captain visual IDs are stable hooks;
-  sailing harpoon combat and final degraded captain art do not exist yet.
+- Hallucination chance and captain visual IDs remain stable hooks. Phase 11 now
+  consumes the harpoon cooldown modifier; final degraded captain art is pending.
 - The false whale is a brief non-blocking presentation event. Phase 9 does not
   add dangerous hallucinations, false damage, or randomized unavoidable events.
 - Obsession save/load and story-driven gain/reduction events remain later work.

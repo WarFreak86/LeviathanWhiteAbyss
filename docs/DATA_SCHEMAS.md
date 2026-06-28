@@ -668,7 +668,21 @@ Each tier requires:
 Tier numbers are stable from `0` through `5`. Distortion and fog use a normalized
 `0.0`–`1.0` range. Atmosphere colors use hexadecimal strings.
 
-## 15. Stable Starting Resource IDs
+## 15. Ship Harpoon and Test Sea Beast
+
+Paths:
+
+```text
+data/combat/ship_harpoon.json
+data/enemies/sea_beasts.json
+```
+
+Harpoon weapons require projectile speed, impact damage, weak-point multiplier,
+damage over time, cooldown, maximum line length, break tension, and minimum
+damage tension. Sea beasts require health, movement, attack, retreat, and Depth
+availability fields. IDs are stable and lowercase snake_case.
+
+## 16. Stable Starting Resource IDs
 
 Core resources:
 - `coin`
@@ -684,6 +698,6 @@ Core resources:
 - `black_oil`
 - `tainted_meat`
 
-## 16. Save Compatibility Rule
+## 17. Save Compatibility Rule
 
 Once a data ID appears in a save file, do not rename it. If a name must change, add migration support.

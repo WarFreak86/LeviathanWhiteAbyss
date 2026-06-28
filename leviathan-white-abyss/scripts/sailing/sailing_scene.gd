@@ -1,9 +1,15 @@
 extends Node2D
 
+const TEST_SEA_BEAST_SCENE := preload(
+	"res://scenes/combat/test_sea_beast.tscn"
+)
+
 @export_range(0.0, 100.0, 1.0) var collision_hull_damage: float = 12.0
 
 @onready var player_ship: SailingShip = %PlayerShip
 @onready var sailing_environment: SailingEnvironment = %SailingEnvironment
+@onready var harpoon_cannon: HarpoonCannon = %HarpoonCannon
+@onready var sea_beasts: Node2D = %SeaBeasts
 
 
 func _ready() -> void:
@@ -17,6 +23,33 @@ func _ready() -> void:
 	DepthManager.depth_modifiers_changed.connect(_on_depth_modifiers_changed)
 	_apply_mast_condition()
 	_apply_depth_weather()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and (event as InputEventKey).echo:
+		return
+	if event.is_action_pressed("sailing_fire_harpoon"):
+		harpoon_cannon.try_fire()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("sailing_cut_harpoon_line"):
+		harpoon_cannon.cut_line()
+		get_viewport().set_input_as_handled()
+	elif (
+		GameState.debug_mode
+		and event.is_action_pressed("debug_spawn_sea_beast")
+	):
+		spawn_test_sea_beast()
+		get_viewport().set_input_as_handled()
+
+
+func spawn_test_sea_beast() -> TestSeaBeast:
+	for existing: Node in sea_beasts.get_children():
+		if existing is TestSeaBeast and not (existing as TestSeaBeast).is_inactive():
+			return existing as TestSeaBeast
+	var beast := TEST_SEA_BEAST_SCENE.instantiate() as TestSeaBeast
+	sea_beasts.add_child(beast)
+	beast.global_position = player_ship.global_position + Vector2(0.0, -240.0)
+	return beast
 
 
 func _on_hazard_collided(_collider: Node) -> void:

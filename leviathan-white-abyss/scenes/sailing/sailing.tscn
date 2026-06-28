@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://scripts/sailing/sailing_scene.gd" id="1_scene"]
 [ext_resource type="Script" path="res://scripts/sailing/sailing_environment.gd" id="2_environment"]
@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/crew_roster_panel.tscn" id="9_crew"]
 [ext_resource type="PackedScene" path="res://scenes/ui/obsession_overlay.tscn" id="10_obsession"]
 [ext_resource type="PackedScene" path="res://scenes/sailing/depth_atmosphere.tscn" id="11_depth"]
+[ext_resource type="PackedScene" path="res://scenes/combat/harpoon_cannon.tscn" id="12_harpoon"]
+[ext_resource type="Script" path="res://scripts/ui/harpoon_hud.gd" id="13_harpoon_hud"]
 
 [sub_resource type="CapsuleShape2D" id="Shape_ship"]
 radius = 12.0
@@ -150,6 +152,9 @@ texture_filter = 1
 scale = Vector2(0.68, 0.68)
 script = ExtResource("7_ship_visual")
 
+[node name="HarpoonCannon" parent="PlayerShip" instance=ExtResource("12_harpoon")]
+position = Vector2(0, -42)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerShip"]
 shape = SubResource("Shape_ship")
 
@@ -158,6 +163,9 @@ position = Vector2(-22, 0)
 enabled = true
 position_smoothing_enabled = true
 position_smoothing_speed = 4.0
+
+[node name="SeaBeasts" type="Node2D" parent="."]
+unique_name_in_owner = true
 
 [node name="Interface" type="CanvasLayer" parent="."]
 
@@ -235,6 +243,52 @@ offset_top = 12.0
 offset_right = 628.0
 offset_bottom = 112.0
 theme_override_styles/panel = SubResource("Style_hud")
+
+[node name="HarpoonPanel" type="PanelContainer" parent="Interface/SailingHUD"]
+offset_left = 238.0
+offset_top = 12.0
+offset_right = 424.0
+offset_bottom = 112.0
+theme_override_styles/panel = SubResource("Style_hud")
+script = ExtResource("13_harpoon_hud")
+cannon_path = NodePath("../../../PlayerShip/HarpoonCannon")
+
+[node name="Margin" type="MarginContainer" parent="Interface/SailingHUD/HarpoonPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 9
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 9
+theme_override_constants/margin_bottom = 7
+
+[node name="VBox" type="VBoxContainer" parent="Interface/SailingHUD/HarpoonPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Title" type="Label" parent="Interface/SailingHUD/HarpoonPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.72, 0.48, 1)
+theme_override_font_sizes/font_size = 11
+text = "HUNTING IRON"
+
+[node name="HarpoonStatusLabel" type="Label" parent="Interface/SailingHUD/HarpoonPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "HARPOON  READY"
+
+[node name="TensionBar" type="ProgressBar" parent="Interface/SailingHUD/HarpoonPanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 8)
+layout_mode = 2
+show_percentage = false
+theme_override_styles/background = SubResource("Style_speed_background")
+theme_override_styles/fill = SubResource("Style_speed_fill")
+
+[node name="BeastStatusLabel" type="Label" parent="Interface/SailingHUD/HarpoonPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "NO BEAST SIGHTED  [F7]"
 
 [node name="Margin" type="MarginContainer" parent="Interface/SailingHUD/ConditionPanel"]
 layout_mode = 2
@@ -494,7 +548,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.56, 0.63, 0.63, 1)
 theme_override_font_sizes/font_size = 11
-text = "  W/S throttle  •  A/D helm  •  Wind and current always press"
+text = "  WASD Helm  •  Space Fire  •  X Cut Line  •  F7 Spawn Beast"
 vertical_alignment = 1
 
 [node name="DeckButton" type="Button" parent="Interface/SailingHUD/ControlsPanel/HBox"]
