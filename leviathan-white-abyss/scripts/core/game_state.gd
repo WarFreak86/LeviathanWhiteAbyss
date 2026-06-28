@@ -3,6 +3,8 @@ extends Node
 # Coordinates state that must survive scene changes; domain systems will own gameplay rules.
 signal voyage_state_changed(previous_state: StringName, new_state: StringName)
 signal new_game_started
+signal voyage_failed(failure_id: StringName, message: String)
+signal voyage_failure_cleared
 
 const MAIN_MENU_SCENE := "res://scenes/core/main_menu.tscn"
 const PORT_SCENE := "res://scenes/ports/port.tscn"
@@ -25,9 +27,13 @@ var defeated_bosses: Array[StringName] = []
 var save_metadata: Dictionary = {}
 var captain_visual_variant: StringName = &"captain_act_1"
 var debug_mode: bool = OS.is_debug_build()
+var voyage_failure_active: bool = false
+var voyage_failure_id: StringName = &""
+var voyage_failure_message: String = ""
 
 
 func start_new_game() -> void:
+	clear_voyage_failure()
 	current_act = 1
 	current_region = &"new_bedford"
 	obsession_value = 0
@@ -68,7 +74,31 @@ func set_voyage_context(new_state: StringName) -> void:
 
 
 func return_to_main_menu() -> void:
+	clear_voyage_failure()
 	change_voyage_state(&"main_menu", MAIN_MENU_SCENE)
+
+
+func begin_voyage_failure(
+	failure_id: StringName,
+	message: String
+) -> bool:
+	if voyage_failure_active:
+		return false
+	voyage_failure_active = true
+	voyage_failure_id = failure_id
+	voyage_failure_message = message
+	set_voyage_context(&"failure")
+	voyage_failed.emit(failure_id, message)
+	return true
+
+
+func clear_voyage_failure() -> void:
+	if not voyage_failure_active:
+		return
+	voyage_failure_active = false
+	voyage_failure_id = &""
+	voyage_failure_message = ""
+	voyage_failure_cleared.emit()
 
 
 func _update_region_for_state(new_state: StringName) -> void:

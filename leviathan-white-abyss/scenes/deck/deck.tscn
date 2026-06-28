@@ -1,10 +1,11 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/deck/deck_scene.gd" id="1_scene"]
 [ext_resource type="PackedScene" path="res://scenes/characters/captain/captain.tscn" id="2_captain"]
 [ext_resource type="Script" path="res://scripts/deck/repair_station.gd" id="3_repair"]
 [ext_resource type="Script" path="res://scripts/deck/deck_enemy.gd" id="4_enemy"]
 [ext_resource type="Script" path="res://scripts/ui/deck_hud.gd" id="5_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/voyage_failure_overlay.tscn" id="6_failure"]
 
 [sub_resource type="RectangleShape2D" id="Shape_wall_horizontal"]
 size = Vector2(560, 18)
@@ -213,6 +214,9 @@ text = "DECKHAND"
 
 [node name="Interface" type="CanvasLayer" parent="."]
 
+[node name="VoyageFailureOverlay" parent="." instance=ExtResource("6_failure")]
+unique_name_in_owner = true
+
 [node name="DeckHUD" type="Control" parent="Interface"]
 layout_mode = 3
 anchors_preset = 15
@@ -289,6 +293,7 @@ text = "  WASD Move  •  Space Harpoon  •  Shift Dodge  •  E Repair  •  F
 vertical_alignment = 1
 
 [node name="ReturnButton" type="Button" parent="Interface/DeckHUD/ControlsPanel/HBox"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(112, 30)
 layout_mode = 2
 mouse_filter = 0

@@ -12,6 +12,7 @@ func _ready() -> void:
 	ShipManager.ship_section_state_changed.connect(_on_section_state_changed)
 	ShipManager.ship_section_damaged.connect(_on_section_health_changed)
 	ShipManager.ship_section_repaired.connect(_on_section_health_changed)
+	ShipManager.ship_sunk.connect(_on_ship_sunk)
 	_apply_mast_condition()
 
 
@@ -53,3 +54,13 @@ func _on_deck_pressed() -> void:
 
 func _on_port_pressed() -> void:
 	GameState.change_voyage_state(&"port", GameState.PORT_SCENE)
+
+
+func _on_ship_sunk() -> void:
+	player_ship.velocity = Vector2.ZERO
+	player_ship.set_physics_process(false)
+	GameState.begin_voyage_failure(
+		&"ship_sunk",
+		"The hull has failed and the voyage is over. "
+		+ "This is temporary vertical-slice failure handling."
+	)

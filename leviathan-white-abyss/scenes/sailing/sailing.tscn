@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scripts/sailing/sailing_scene.gd" id="1_scene"]
 [ext_resource type="Script" path="res://scripts/sailing/sailing_environment.gd" id="2_environment"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scripts/ui/sailing_hud.gd" id="5_hud"]
 [ext_resource type="Script" path="res://scripts/ui/ship_damage_panel.gd" id="6_damage_panel"]
 [ext_resource type="Script" path="res://scripts/sailing/ship_visual_controller.gd" id="7_ship_visual"]
+[ext_resource type="PackedScene" path="res://scenes/ui/voyage_failure_overlay.tscn" id="8_failure"]
 
 [sub_resource type="CapsuleShape2D" id="Shape_ship"]
 radius = 12.0
@@ -153,6 +154,9 @@ position_smoothing_enabled = true
 position_smoothing_speed = 4.0
 
 [node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="VoyageFailureOverlay" parent="." instance=ExtResource("8_failure")]
+unique_name_in_owner = true
 
 [node name="SailingHUD" type="Control" parent="Interface"]
 layout_mode = 3
