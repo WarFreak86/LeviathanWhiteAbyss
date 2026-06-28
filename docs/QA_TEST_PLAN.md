@@ -347,6 +347,17 @@ Before committing after a Codex task:
 - [ ] Crew injury and death update the roster without scene errors.
 - [ ] Debug morale, injury, and reset controls only appear in debug builds.
 
+### Phase 9 Obsession
+
+- [ ] Obsession clamps between 0 and 100.
+- [ ] Rational, Focused, Fevered, Possessed, and Ahab boundaries are exact.
+- [ ] `[` and `]` decrease and increase Obsession in debug builds.
+- [ ] Sailing and Deck HUDs update value and tier.
+- [ ] High Obsession increases captain harpoon melee damage.
+- [ ] Crew morale and mutiny risk worsen at higher tiers.
+- [ ] Fevered or higher can show the non-blocking false-whale hallucination.
+- [ ] Captain visual variants change as hooks without requiring final art.
+
 ## 17. Bug Report Format
 
 Use this format when reporting bugs to Codex:

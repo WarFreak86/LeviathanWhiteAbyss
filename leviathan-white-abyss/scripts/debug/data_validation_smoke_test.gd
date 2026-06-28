@@ -45,6 +45,27 @@ func _run() -> void:
 		"res://data/crew/crew_members.json"
 	)
 	_check(crew_definitions.size() == 6, "six crew records indexed")
+	var obsession_data := _check_versioned_data(
+		"res://data/obsession/obsession_tiers.json",
+		["tiers", "hallucinations"]
+	)
+	var obsession_tiers := JSON_DATA_LOADER.index_records(
+		obsession_data,
+		"tiers",
+		[
+			"id",
+			"display_name",
+			"minimum",
+			"combat_damage_modifier",
+			"harpoon_cooldown_modifier",
+			"crew_morale_drain_modifier",
+			"hallucination_chance",
+			"mutiny_risk_modifier",
+			"captain_visual_variant",
+		],
+		"res://data/obsession/obsession_tiers.json"
+	)
+	_check(obsession_tiers.size() == 5, "five obsession tiers indexed")
 	var enemy_data := _check_versioned_data(
 		"res://data/enemies/deck_enemies.json",
 		["enemies"]

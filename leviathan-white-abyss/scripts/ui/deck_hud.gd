@@ -10,6 +10,7 @@ extends Control
 @onready var enemy_health_label: Label = %EnemyHealthLabel
 @onready var objective_label: Label = %ObjectiveLabel
 @onready var crew_morale_label: Label = %CrewMoraleLabel
+@onready var obsession_label: Label = %ObsessionLabel
 
 
 func _ready() -> void:
@@ -19,6 +20,8 @@ func _ready() -> void:
 	enemy.enemy_died.connect(_on_enemy_died)
 	ShipManager.ship_snapshot_changed.connect(_on_ship_snapshot_changed)
 	CrewManager.crew_morale_changed.connect(_on_crew_morale_changed)
+	ObsessionManager.obsession_changed.connect(_on_obsession_changed)
+	ObsessionManager.obsession_tier_changed.connect(_on_obsession_tier_changed)
 	_refresh_all()
 
 
@@ -27,6 +30,7 @@ func _refresh_all() -> void:
 	_on_enemy_health_changed(enemy.current_health, enemy.maximum_health)
 	_refresh_deck_health()
 	_refresh_crew_morale()
+	_refresh_obsession()
 
 
 func _on_captain_health_changed(current: float, maximum: float) -> void:
@@ -75,4 +79,24 @@ func _refresh_crew_morale() -> void:
 	crew_morale_label.text = "CREW  %d  %s  [R]" % [
 		roundi(CrewManager.overall_morale),
 		String(CrewManager.morale_state).to_upper(),
+	]
+
+
+func _on_obsession_changed(_previous_value: int, _new_value: int) -> void:
+	_refresh_obsession()
+
+
+func _on_obsession_tier_changed(
+	_previous_tier: StringName,
+	_new_tier: StringName
+) -> void:
+	_refresh_obsession()
+
+
+func _refresh_obsession() -> void:
+	var debug_hint := "  [ / ]" if GameState.debug_mode else ""
+	obsession_label.text = "OBSESSION  %d  %s%s" % [
+		GameState.obsession_value,
+		String(GameState.obsession_tier).to_upper(),
+		debug_hint,
 	]

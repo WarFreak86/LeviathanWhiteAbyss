@@ -131,6 +131,10 @@ func is_dodging() -> bool:
 	return _dodge_time_remaining > 0.0
 
 
+func get_modified_harpoon_damage() -> float:
+	return harpoon_damage * ObsessionManager.get_combat_damage_modifier()
+
+
 func try_dodge(input_direction: Vector2) -> bool:
 	if (
 		_dead
@@ -212,7 +216,10 @@ func _on_attack_area_entered(area: Area2D) -> void:
 		return
 	if target.has_method("take_damage"):
 		_attack_targets_hit[target] = true
-		target.call("take_damage", harpoon_damage)
+		target.call(
+			"take_damage",
+			get_modified_harpoon_damage()
+		)
 		attack_landed.emit(target)
 
 

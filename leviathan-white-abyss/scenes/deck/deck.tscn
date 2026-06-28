@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/deck/deck_scene.gd" id="1_scene"]
 [ext_resource type="PackedScene" path="res://scenes/characters/captain/captain.tscn" id="2_captain"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scripts/ui/deck_hud.gd" id="5_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/voyage_failure_overlay.tscn" id="6_failure"]
 [ext_resource type="PackedScene" path="res://scenes/ui/crew_roster_panel.tscn" id="7_crew"]
+[ext_resource type="PackedScene" path="res://scenes/ui/obsession_overlay.tscn" id="8_obsession"]
 
 [sub_resource type="RectangleShape2D" id="Shape_wall_horizontal"]
 size = Vector2(560, 18)
@@ -215,6 +216,9 @@ unique_name_in_owner = true
 [node name="CrewRosterPanel" parent="." instance=ExtResource("7_crew")]
 unique_name_in_owner = true
 
+[node name="ObsessionOverlay" parent="." instance=ExtResource("8_obsession")]
+unique_name_in_owner = true
+
 [node name="DeckHUD" type="Control" parent="Interface"]
 layout_mode = 3
 anchors_preset = 15
@@ -231,7 +235,7 @@ enemy_path = NodePath("../../DeckEnemy")
 offset_left = 12.0
 offset_top = 12.0
 offset_right = 244.0
-offset_bottom = 124.0
+offset_bottom = 142.0
 theme_override_styles/panel = SubResource("Style_hud")
 
 [node name="VBox" type="VBoxContainer" parent="Interface/DeckHUD/StatusPanel"]
@@ -264,6 +268,12 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 0.72, 0.62, 1)
 text = "CREW  76  STEADY  [R]"
+
+[node name="ObsessionLabel" type="Label" parent="Interface/DeckHUD/StatusPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.42, 0.36, 1)
+text = "OBSESSION  0  RATIONAL  [ / ]"
 
 [node name="ObjectivePanel" type="PanelContainer" parent="Interface/DeckHUD"]
 offset_left = 264.0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/sailing/sailing_scene.gd" id="1_scene"]
 [ext_resource type="Script" path="res://scripts/sailing/sailing_environment.gd" id="2_environment"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://scripts/sailing/ship_visual_controller.gd" id="7_ship_visual"]
 [ext_resource type="PackedScene" path="res://scenes/ui/voyage_failure_overlay.tscn" id="8_failure"]
 [ext_resource type="PackedScene" path="res://scenes/ui/crew_roster_panel.tscn" id="9_crew"]
+[ext_resource type="PackedScene" path="res://scenes/ui/obsession_overlay.tscn" id="10_obsession"]
 
 [sub_resource type="CapsuleShape2D" id="Shape_ship"]
 radius = 12.0
@@ -160,6 +161,9 @@ position_smoothing_speed = 4.0
 unique_name_in_owner = true
 
 [node name="CrewRosterPanel" parent="." instance=ExtResource("9_crew")]
+unique_name_in_owner = true
+
+[node name="ObsessionOverlay" parent="." instance=ExtResource("10_obsession")]
 unique_name_in_owner = true
 
 [node name="SailingHUD" type="Control" parent="Interface"]

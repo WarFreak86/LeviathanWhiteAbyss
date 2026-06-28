@@ -1,0 +1,50 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/obsession_overlay.gd" id="1_script"]
+
+[node name="ObsessionOverlay" type="CanvasLayer"]
+layer = 15
+script = ExtResource("1_script")
+
+[node name="Hallucination" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Veil" type="ColorRect" parent="Hallucination"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.78, 0.84, 0.82, 0.12)
+
+[node name="WhaleSilhouette" type="Polygon2D" parent="Hallucination"]
+unique_name_in_owner = true
+position = Vector2(325, 176)
+polygon = PackedVector2Array(-174, -7, -128, -32, -67, -38, -5, -30, 49, -16, 104, -29, 89, -5, 169, -22, 139, 3, 171, 25, 102, 12, 76, 29, 27, 34, -39, 31, -99, 18, -143, 20)
+color = Color(0.025, 0.05, 0.052, 0.92)
+
+[node name="Eye" type="Polygon2D" parent="Hallucination/WhaleSilhouette"]
+polygon = PackedVector2Array(-101, -11, -94, -15, -88, -10, -95, -5)
+color = Color(0.82, 0.18, 0.12, 0.9)
+
+[node name="WhisperLabel" type="Label" parent="Hallucination"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 228.0
+offset_top = 252.0
+offset_right = 412.0
+offset_bottom = 278.0
+theme_override_colors/font_color = Color(0.78, 0.82, 0.76, 1)
+theme_override_font_sizes/font_size = 12
+text = "THERE — BENEATH THE KEEL"
+horizontal_alignment = 1

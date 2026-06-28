@@ -47,6 +47,8 @@ var overall_morale: float = 0.0
 var morale_state: StringName = &"mutinous"
 var mutiny_risk: float = 1.0
 var _morale_rules: Dictionary = {}
+var _obsession_morale_drain_modifier: float = 1.0
+var _obsession_mutiny_risk_modifier: float = 0.0
 
 
 func _ready() -> void:
@@ -114,6 +116,15 @@ func adjust_all_morale(amount: float) -> void:
 			member.duplicate(true)
 		)
 	_sync_roster()
+	refresh_morale()
+
+
+func set_obsession_pressure(
+	morale_drain_modifier: float,
+	mutiny_risk_modifier: float
+) -> void:
+	_obsession_morale_drain_modifier = maxf(morale_drain_modifier, 0.0)
+	_obsession_mutiny_risk_modifier = clampf(mutiny_risk_modifier, 0.0, 1.0)
 	refresh_morale()
 
 
@@ -214,7 +225,8 @@ func refresh_morale() -> void:
 	)
 	var new_mutiny_risk := clampf(
 		(100.0 - value) / 100.0
-		+ maxf(50.0 - average_loyalty, 0.0) / 100.0 * 0.3,
+		+ maxf(50.0 - average_loyalty, 0.0) / 100.0 * 0.3
+		+ _obsession_mutiny_risk_modifier,
 		0.0,
 		1.0
 	)
@@ -395,6 +407,7 @@ func _calculate_obsession_penalty() -> float:
 	return (
 		clampf(float(GameState.obsession_value) / 100.0, 0.0, 1.0)
 		* float(_morale_rules["obsession_max_penalty"])
+		* _obsession_morale_drain_modifier
 	)
 
 

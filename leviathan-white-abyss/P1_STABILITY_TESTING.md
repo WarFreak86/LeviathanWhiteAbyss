@@ -29,7 +29,7 @@ res://scenes/debug/deck_phase7_smoke_test.tscn
 Run the captain test script:
 
 ```text
-res://scripts/debug/captain_phase4_smoke_test.gd
+res://scenes/debug/captain_phase4_smoke_test.tscn
 ```
 
 ## Manual checklist

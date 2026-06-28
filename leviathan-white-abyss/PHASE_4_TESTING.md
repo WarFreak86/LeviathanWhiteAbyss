@@ -20,5 +20,5 @@
 For the automated timing and state smoke test, run:
 
 ```text
-godot --headless --path . --script res://scripts/debug/captain_phase4_smoke_test.gd
+godot --headless --path . res://scenes/debug/captain_phase4_smoke_test.tscn
 ```

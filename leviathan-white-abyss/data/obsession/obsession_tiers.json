@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "tiers": [
+    {
+      "id": "rational",
+      "display_name": "Rational",
+      "minimum": 0,
+      "combat_damage_modifier": 1.0,
+      "harpoon_cooldown_modifier": 1.0,
+      "crew_morale_drain_modifier": 1.0,
+      "hallucination_chance": 0.0,
+      "mutiny_risk_modifier": 0.0,
+      "captain_visual_variant": "captain_act_1"
+    },
+    {
+      "id": "focused",
+      "display_name": "Focused",
+      "minimum": 20,
+      "combat_damage_modifier": 1.05,
+      "harpoon_cooldown_modifier": 0.97,
+      "crew_morale_drain_modifier": 1.05,
+      "hallucination_chance": 0.02,
+      "mutiny_risk_modifier": 0.02,
+      "captain_visual_variant": "captain_obsession_focused"
+    },
+    {
+      "id": "fevered",
+      "display_name": "Fevered",
+      "minimum": 40,
+      "combat_damage_modifier": 1.12,
+      "harpoon_cooldown_modifier": 0.9,
+      "crew_morale_drain_modifier": 1.15,
+      "hallucination_chance": 0.08,
+      "mutiny_risk_modifier": 0.08,
+      "captain_visual_variant": "captain_obsession_fevered"
+    },
+    {
+      "id": "possessed",
+      "display_name": "Possessed",
+      "minimum": 60,
+      "combat_damage_modifier": 1.25,
+      "harpoon_cooldown_modifier": 0.8,
+      "crew_morale_drain_modifier": 1.35,
+      "hallucination_chance": 0.18,
+      "mutiny_risk_modifier": 0.2,
+      "captain_visual_variant": "captain_obsession_possessed"
+    },
+    {
+      "id": "ahab",
+      "display_name": "Ahab",
+      "minimum": 85,
+      "combat_damage_modifier": 1.4,
+      "harpoon_cooldown_modifier": 0.65,
+      "crew_morale_drain_modifier": 1.65,
+      "hallucination_chance": 0.35,
+      "mutiny_risk_modifier": 0.4,
+      "captain_visual_variant": "captain_obsession_ahab"
+    }
+  ],
+  "hallucinations": [
+    {
+      "id": "false_whale_silhouette",
+      "minimum_tier": "fevered",
+      "duration": 0.75
+    }
+  ]
+}

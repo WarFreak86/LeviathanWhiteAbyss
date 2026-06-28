@@ -15,7 +15,10 @@ extends Control
 func _ready() -> void:
 	speed_bar.max_value = ship.max_forward_speed * 0.085
 	CrewManager.crew_morale_changed.connect(_on_crew_morale_changed)
+	ObsessionManager.obsession_changed.connect(_on_obsession_changed)
+	ObsessionManager.obsession_tier_changed.connect(_on_obsession_tier_changed)
 	_refresh_crew_morale()
+	_refresh_obsession()
 
 
 func _process(_delta: float) -> void:
@@ -32,10 +35,6 @@ func _process(_delta: float) -> void:
 		int(round(float(hull.get("current_health", 100.0)))),
 		int(round(float(hull.get("max_health", 100.0)))),
 	]
-	obsession_label.text = "Obsession  %d  %s" % [
-		GameState.obsession_value,
-		GameState.obsession_tier,
-	]
 	depth_label.text = "Depth  %d  %s" % [
 		GameState.depth_tier,
 		GameState.current_region,
@@ -50,6 +49,26 @@ func _refresh_crew_morale() -> void:
 	crew_morale_label.text = "Crew  %d  %s  [R]" % [
 		roundi(CrewManager.overall_morale),
 		String(CrewManager.morale_state),
+	]
+
+
+func _on_obsession_changed(_previous_value: int, _new_value: int) -> void:
+	_refresh_obsession()
+
+
+func _on_obsession_tier_changed(
+	_previous_tier: StringName,
+	_new_tier: StringName
+) -> void:
+	_refresh_obsession()
+
+
+func _refresh_obsession() -> void:
+	var debug_hint := "  [ / ]" if GameState.debug_mode else ""
+	obsession_label.text = "Obsession  %d  %s%s" % [
+		GameState.obsession_value,
+		String(GameState.obsession_tier),
+		debug_hint,
 	]
 
 

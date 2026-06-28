@@ -1,4 +1,4 @@
-extends SceneTree
+extends Node
 
 const CAPTAIN_SCENE := preload(
 	"res://scenes/characters/captain/captain.tscn"
@@ -7,14 +7,14 @@ const CAPTAIN_SCENE := preload(
 var _failures: Array[String] = []
 
 
-func _initialize() -> void:
+func _ready() -> void:
 	call_deferred("_run")
 
 
 func _run() -> void:
 	var captain: CaptainController = CAPTAIN_SCENE.instantiate()
-	root.add_child(captain)
-	await process_frame
+	add_child(captain)
+	await get_tree().process_frame
 
 	var controller := captain.animation_controller
 	_check(controller.current_animation == CaptainAnimationController.IDLE, "idle startup")
@@ -27,7 +27,7 @@ func _run() -> void:
 	controller.play_attack()
 	var observed_active_frames: Dictionary = {}
 	for _tick in range(90):
-		await process_frame
+		await get_tree().process_frame
 		if controller.current_animation != CaptainAnimationController.ATTACK_HARPOON:
 			break
 		var frame := controller.animated_sprite.frame
@@ -57,7 +57,7 @@ func _run() -> void:
 
 	controller.play_hurt()
 	for _tick in range(30):
-		await process_frame
+		await get_tree().process_frame
 		if controller.current_animation == CaptainAnimationController.IDLE:
 			break
 	_check(
@@ -67,7 +67,7 @@ func _run() -> void:
 
 	captain.die()
 	for _tick in range(12):
-		await process_frame
+		await get_tree().process_frame
 	_check(
 		controller.current_animation == CaptainAnimationController.DEATH,
 		"death remains locked"
@@ -75,18 +75,18 @@ func _run() -> void:
 
 	captain.revive()
 	controller.set_facing(-1.0)
-	await process_frame
+	await get_tree().process_frame
 	_check(controller.animated_sprite.scale.x < 0.0, "sprite mirrors left")
 	_check(controller.attack_hitbox.position.x < 0.0, "attack hitbox mirrors left")
 
 	if _failures.is_empty():
 		print("CAPTAIN_PHASE4_SMOKE_TEST: PASS")
-		quit(0)
+		get_tree().quit(0)
 		return
 
 	for failure in _failures:
 		push_error("CAPTAIN_PHASE4_SMOKE_TEST: %s" % failure)
-	quit(1)
+	get_tree().quit(1)
 
 
 func _check(condition: bool, label: String) -> void:
