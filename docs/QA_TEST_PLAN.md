@@ -336,6 +336,17 @@ Before committing after a Codex task:
 - [ ] No new major console errors.
 - [ ] New feature has been manually tested.
 
+### Phase 8 crew and morale
+
+- [ ] Six crew records load with stable IDs and valid roles.
+- [ ] Overall morale appears in Sailing and Deck HUDs.
+- [ ] `R` opens and closes the crew roster.
+- [ ] Ship damage, tracked low supplies, Obsession, Depth, injury, and death
+  lower morale.
+- [ ] Steady, nervous, afraid, broken, and mutinous thresholds are reachable.
+- [ ] Crew injury and death update the roster without scene errors.
+- [ ] Debug morale, injury, and reset controls only appear in debug builds.
+
 ## 17. Bug Report Format
 
 Use this format when reporting bugs to Codex:

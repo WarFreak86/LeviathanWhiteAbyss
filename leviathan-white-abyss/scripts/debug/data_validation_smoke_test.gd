@@ -23,6 +23,28 @@ func _run() -> void:
 		"res://data/ship/ship_visuals.json",
 		["ship_id", "frame_width", "frame_height", "stages"]
 	)
+	var crew_data := _check_versioned_data(
+		"res://data/crew/crew_members.json",
+		["crew_members", "morale_rules"]
+	)
+	var crew_definitions := JSON_DATA_LOADER.index_records(
+		crew_data,
+		"crew_members",
+		[
+			"id",
+			"name",
+			"role",
+			"health",
+			"morale",
+			"loyalty",
+			"fear_resistance",
+			"skill_level",
+			"injury_state",
+			"status",
+		],
+		"res://data/crew/crew_members.json"
+	)
+	_check(crew_definitions.size() == 6, "six crew records indexed")
 	var enemy_data := _check_versioned_data(
 		"res://data/enemies/deck_enemies.json",
 		["enemies"]

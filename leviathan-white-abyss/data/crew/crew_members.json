@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "crew_members": [
+    {
+      "id": "first_mate_harrow",
+      "name": "Elias Harrow",
+      "role": "first_mate",
+      "health": 100.0,
+      "morale": 82.0,
+      "loyalty": 72.0,
+      "fear_resistance": 68.0,
+      "skill_level": 2,
+      "injury_state": "healthy",
+      "trauma": 0.0,
+      "status": "active",
+      "personal_event_chain": "harrow_warning_chain"
+    },
+    {
+      "id": "harpooner_rowse",
+      "name": "Mara Rowse",
+      "role": "harpooner",
+      "health": 100.0,
+      "morale": 76.0,
+      "loyalty": 64.0,
+      "fear_resistance": 74.0,
+      "skill_level": 2,
+      "injury_state": "healthy",
+      "trauma": 0.0,
+      "status": "active",
+      "personal_event_chain": "rowse_hunt_chain"
+    },
+    {
+      "id": "carpenter_pike",
+      "name": "Jonas Pike",
+      "role": "carpenter",
+      "health": 100.0,
+      "morale": 78.0,
+      "loyalty": 70.0,
+      "fear_resistance": 60.0,
+      "skill_level": 2,
+      "injury_state": "healthy",
+      "trauma": 0.0,
+      "status": "active",
+      "personal_event_chain": "pike_repairs_chain"
+    },
+    {
+      "id": "surgeon_vale",
+      "name": "Dr. Miriam Vale",
+      "role": "surgeon",
+      "health": 100.0,
+      "morale": 80.0,
+      "loyalty": 66.0,
+      "fear_resistance": 70.0,
+      "skill_level": 2,
+      "injury_state": "healthy",
+      "trauma": 0.0,
+      "status": "active",
+      "personal_event_chain": "vale_mercy_chain"
+    },
+    {
+      "id": "deckhand_orr",
+      "name": "Silas Orr",
+      "role": "deckhand",
+      "health": 100.0,
+      "morale": 72.0,
+      "loyalty": 58.0,
+      "fear_resistance": 52.0,
+      "skill_level": 1,
+      "injury_state": "healthy",
+      "trauma": 0.0,
+      "status": "active",
+      "personal_event_chain": ""
+    },
+    {
+      "id": "deckhand_finch",
+      "name": "Thomas Finch",
+      "role": "deckhand",
+      "health": 100.0,
+      "morale": 70.0,
+      "loyalty": 62.0,
+      "fear_resistance": 48.0,
+      "skill_level": 1,
+      "injury_state": "healthy",
+      "trauma": 0.0,
+      "status": "active",
+      "personal_event_chain": ""
+    }
+  ],
+  "morale_rules": {
+    "ship_damage_max_penalty": 25.0,
+    "tracked_supply_minimums": {
+      "food": 5,
+      "medicine": 2
+    },
+    "low_supply_penalty_each": 5.0,
+    "obsession_max_penalty": 20.0,
+    "depth_penalty_per_tier": 4.0,
+    "injury_penalties": {
+      "healthy": 0.0,
+      "wounded": 2.0,
+      "maimed": 5.0,
+      "infected": 6.0,
+      "dying": 10.0,
+      "dead": 12.0
+    },
+    "states": [
+      {
+        "id": "steady",
+        "minimum": 75.0
+      },
+      {
+        "id": "nervous",
+        "minimum": 55.0
+      },
+      {
+        "id": "afraid",
+        "minimum": 35.0
+      },
+      {
+        "id": "broken",
+        "minimum": 15.0
+      },
+      {
+        "id": "mutinous",
+        "minimum": 0.0
+      }
+    ]
+  }
+}

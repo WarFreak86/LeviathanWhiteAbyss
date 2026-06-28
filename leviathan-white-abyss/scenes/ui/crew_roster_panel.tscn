@@ -1,0 +1,100 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/crew_roster_panel.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.035, 0.04, 0.037, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.46, 0.37, 0.21, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="CrewRosterPanel" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_script")
+
+[node name="Panel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_left = 56.0
+offset_top = 48.0
+offset_right = 584.0
+offset_bottom = 312.0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.84, 0.75, 0.54, 1)
+theme_override_font_sizes/font_size = 17
+text = "SHIP'S COMPANY"
+
+[node name="CloseButton" type="Button" parent="Panel/Margin/VBox/Header"]
+layout_mode = 2
+text = "Close [R]"
+
+[node name="SummaryLabel" type="Label" parent="Panel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.72, 0.62, 1)
+text = "MORALE"
+
+[node name="Divider" type="HSeparator" parent="Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="RosterLabel" type="Label" parent="Panel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 11
+text = "No crew loaded."
+
+[node name="DebugButtons" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DebugLabel" type="Label" parent="Panel/Margin/VBox/DebugButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.55, 0.57, 0.54, 1)
+theme_override_font_sizes/font_size = 10
+text = "DEBUG"
+
+[node name="MoraleButton" type="Button" parent="Panel/Margin/VBox/DebugButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Morale -10"
+
+[node name="InjureButton" type="Button" parent="Panel/Margin/VBox/DebugButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Injure Crew"
+
+[node name="ResetButton" type="Button" parent="Panel/Margin/VBox/DebugButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reset Crew"
+
+[connection signal="pressed" from="Panel/Margin/VBox/Header/CloseButton" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="Panel/Margin/VBox/DebugButtons/MoraleButton" to="." method="_on_morale_pressed"]
+[connection signal="pressed" from="Panel/Margin/VBox/DebugButtons/InjureButton" to="." method="_on_injure_pressed"]
+[connection signal="pressed" from="Panel/Margin/VBox/DebugButtons/ResetButton" to="." method="_on_reset_pressed"]

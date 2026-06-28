@@ -8,11 +8,14 @@ extends Control
 @onready var hull_label: Label = %HullLabel
 @onready var obsession_label: Label = %ObsessionLabel
 @onready var depth_label: Label = %DepthLabel
+@onready var crew_morale_label: Label = %CrewMoraleLabel
 @onready var speed_bar: ProgressBar = %SpeedBar
 
 
 func _ready() -> void:
 	speed_bar.max_value = ship.max_forward_speed * 0.085
+	CrewManager.crew_morale_changed.connect(_on_crew_morale_changed)
+	_refresh_crew_morale()
 
 
 func _process(_delta: float) -> void:
@@ -36,6 +39,17 @@ func _process(_delta: float) -> void:
 	depth_label.text = "Depth  %d  %s" % [
 		GameState.depth_tier,
 		GameState.current_region,
+	]
+
+
+func _on_crew_morale_changed(_value: float, _state: StringName) -> void:
+	_refresh_crew_morale()
+
+
+func _refresh_crew_morale() -> void:
+	crew_morale_label.text = "Crew  %d  %s  [R]" % [
+		roundi(CrewManager.overall_morale),
+		String(CrewManager.morale_state),
 	]
 
 
