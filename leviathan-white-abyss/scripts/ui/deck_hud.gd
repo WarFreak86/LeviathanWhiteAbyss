@@ -11,6 +11,7 @@ extends Control
 @onready var objective_label: Label = %ObjectiveLabel
 @onready var crew_morale_label: Label = %CrewMoraleLabel
 @onready var obsession_label: Label = %ObsessionLabel
+@onready var depth_label: Label = %DepthLabel
 
 
 func _ready() -> void:
@@ -22,6 +23,7 @@ func _ready() -> void:
 	CrewManager.crew_morale_changed.connect(_on_crew_morale_changed)
 	ObsessionManager.obsession_changed.connect(_on_obsession_changed)
 	ObsessionManager.obsession_tier_changed.connect(_on_obsession_tier_changed)
+	DepthManager.depth_tier_changed.connect(_on_depth_tier_changed)
 	_refresh_all()
 
 
@@ -31,6 +33,7 @@ func _refresh_all() -> void:
 	_refresh_deck_health()
 	_refresh_crew_morale()
 	_refresh_obsession()
+	_refresh_depth()
 
 
 func _on_captain_health_changed(current: float, maximum: float) -> void:
@@ -99,4 +102,15 @@ func _refresh_obsession() -> void:
 		GameState.obsession_value,
 		String(GameState.obsession_tier).to_upper(),
 		debug_hint,
+	]
+
+
+func _on_depth_tier_changed(_previous_tier: int, _new_tier: int) -> void:
+	_refresh_depth()
+
+
+func _refresh_depth() -> void:
+	depth_label.text = "DEPTH  %d  %s" % [
+		GameState.depth_tier,
+		DepthManager.get_display_name().to_upper(),
 	]

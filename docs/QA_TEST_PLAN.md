@@ -358,6 +358,16 @@ Before committing after a Codex task:
 - [ ] Fevered or higher can show the non-blocking false-whale hallucination.
 - [ ] Captain visual variants change as hooks without requiring final art.
 
+### Phase 10 Depth
+
+- [ ] Depth clamps between tiers 0 and 5.
+- [ ] All six stable tier IDs and display names are correct.
+- [ ] `,` and `.` decrease and increase Depth in debug builds.
+- [ ] Sailing weather forces intensify at higher Depth.
+- [ ] Encounter danger, morale drain, and hallucination chance increase.
+- [ ] Sailing palette and fog respond and remain reversible.
+- [ ] Sailing and Deck HUDs display the current Depth tier.
+
 ## 17. Bug Report Format
 
 Use this format when reporting bugs to Codex:

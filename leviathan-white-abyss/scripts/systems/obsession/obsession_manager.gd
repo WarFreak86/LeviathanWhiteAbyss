@@ -77,6 +77,15 @@ func get_hallucination_chance() -> float:
 	return float(_current_modifiers.get("hallucination_chance", 0.0))
 
 
+func get_effective_hallucination_chance() -> float:
+	return clampf(
+		get_hallucination_chance()
+		* DepthManager.get_hallucination_chance_modifier(),
+		0.0,
+		1.0
+	)
+
+
 func get_mutiny_risk_modifier() -> float:
 	return float(_current_modifiers.get("mutiny_risk_modifier", 0.0))
 

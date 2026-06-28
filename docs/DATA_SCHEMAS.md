@@ -644,7 +644,31 @@ Tier IDs are `rational`, `focused`, `fevered`, `possessed`, and `ahab`.
 Chances and mutiny modifiers use a normalized `0.0`–`1.0` range. A cooldown
 modifier below `1.0` represents a shorter cooldown.
 
-## 14. Stable Starting Resource IDs
+## 14. Depth Tiers
+
+Path:
+
+```text
+data/depth/depth_tiers.json
+```
+
+Each tier requires:
+
+- `tier`
+- `id`
+- `display_name`
+- `weather_intensity_modifier`
+- `encounter_danger_modifier`
+- `crew_morale_drain_modifier`
+- `hallucination_chance_modifier`
+- `map_distortion`
+- `atmosphere_color`
+- `fog_opacity`
+
+Tier numbers are stable from `0` through `5`. Distortion and fog use a normalized
+`0.0`–`1.0` range. Atmosphere colors use hexadecimal strings.
+
+## 15. Stable Starting Resource IDs
 
 Core resources:
 - `coin`
@@ -660,6 +684,6 @@ Core resources:
 - `black_oil`
 - `tainted_meat`
 
-## 15. Save Compatibility Rule
+## 16. Save Compatibility Rule
 
 Once a data ID appears in a save file, do not rename it. If a name must change, add migration support.

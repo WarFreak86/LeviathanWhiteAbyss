@@ -66,6 +66,28 @@ func _run() -> void:
 		"res://data/obsession/obsession_tiers.json"
 	)
 	_check(obsession_tiers.size() == 5, "five obsession tiers indexed")
+	var depth_data := _check_versioned_data(
+		"res://data/depth/depth_tiers.json",
+		["tiers"]
+	)
+	var depth_tiers := JSON_DATA_LOADER.index_records(
+		depth_data,
+		"tiers",
+		[
+			"id",
+			"tier",
+			"display_name",
+			"weather_intensity_modifier",
+			"encounter_danger_modifier",
+			"crew_morale_drain_modifier",
+			"hallucination_chance_modifier",
+			"map_distortion",
+			"atmosphere_color",
+			"fog_opacity",
+		],
+		"res://data/depth/depth_tiers.json"
+	)
+	_check(depth_tiers.size() == 6, "six depth tiers indexed")
 	var enemy_data := _check_versioned_data(
 		"res://data/enemies/deck_enemies.json",
 		["enemies"]

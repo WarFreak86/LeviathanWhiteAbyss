@@ -3,6 +3,7 @@ extends Node2D
 @export_range(0.0, 100.0, 1.0) var collision_hull_damage: float = 12.0
 
 @onready var player_ship: SailingShip = %PlayerShip
+@onready var sailing_environment: SailingEnvironment = %SailingEnvironment
 
 
 func _ready() -> void:
@@ -13,7 +14,9 @@ func _ready() -> void:
 	ShipManager.ship_section_damaged.connect(_on_section_health_changed)
 	ShipManager.ship_section_repaired.connect(_on_section_health_changed)
 	ShipManager.ship_sunk.connect(_on_ship_sunk)
+	DepthManager.depth_modifiers_changed.connect(_on_depth_modifiers_changed)
 	_apply_mast_condition()
+	_apply_depth_weather()
 
 
 func _on_hazard_collided(_collider: Node) -> void:
@@ -45,6 +48,16 @@ func _apply_mast_condition() -> void:
 	player_ship.set_mast_condition(
 		health_ratio,
 		not ShipManager.is_section_operational(&"mast")
+	)
+
+
+func _on_depth_modifiers_changed(_modifiers: Dictionary) -> void:
+	_apply_depth_weather()
+
+
+func _apply_depth_weather() -> void:
+	sailing_environment.set_depth_weather_intensity(
+		DepthManager.get_weather_intensity_modifier()
 	)
 
 

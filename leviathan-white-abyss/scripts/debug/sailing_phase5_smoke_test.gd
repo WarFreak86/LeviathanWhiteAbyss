@@ -77,7 +77,7 @@ func _run() -> void:
 		int(round(float(hull["max_health"]))),
 	]
 	_check(hull_label.text.contains(expected_hull), "hull HUD populated")
-	_check(depth_label.text.contains("charted_waters"), "region HUD context")
+	_check(depth_label.text.contains("Charted Waters"), "Depth HUD context")
 
 	if _failures.is_empty():
 		print("SAILING_PHASE5_SMOKE_TEST: PASS")

@@ -49,6 +49,7 @@ var mutiny_risk: float = 1.0
 var _morale_rules: Dictionary = {}
 var _obsession_morale_drain_modifier: float = 1.0
 var _obsession_mutiny_risk_modifier: float = 0.0
+var _depth_morale_drain_modifier: float = 1.0
 
 
 func _ready() -> void:
@@ -125,6 +126,11 @@ func set_obsession_pressure(
 ) -> void:
 	_obsession_morale_drain_modifier = maxf(morale_drain_modifier, 0.0)
 	_obsession_mutiny_risk_modifier = clampf(mutiny_risk_modifier, 0.0, 1.0)
+	refresh_morale()
+
+
+func set_depth_pressure(morale_drain_modifier: float) -> void:
+	_depth_morale_drain_modifier = maxf(morale_drain_modifier, 0.0)
 	refresh_morale()
 
 
@@ -415,6 +421,7 @@ func _calculate_depth_penalty() -> float:
 	return (
 		maxf(float(GameState.depth_tier), 0.0)
 		* float(_morale_rules["depth_penalty_per_tier"])
+		* _depth_morale_drain_modifier
 	)
 
 

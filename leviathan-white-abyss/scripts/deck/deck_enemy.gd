@@ -141,3 +141,7 @@ func _load_enemy_definition() -> void:
 	)
 	ship_section_id = StringName(ship_damage["section_id"])
 	deck_damage = maxf(float(ship_damage["amount"]), 0.0)
+	var depth_danger := DepthManager.get_encounter_danger_modifier()
+	maximum_health *= depth_danger
+	captain_damage *= depth_danger
+	deck_damage *= depth_danger
