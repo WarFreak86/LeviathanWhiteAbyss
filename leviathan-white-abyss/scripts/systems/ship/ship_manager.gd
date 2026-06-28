@@ -12,6 +12,7 @@ signal ship_section_disabled(section_id: StringName, behavior_hook: StringName)
 signal ship_status_added(status_id: StringName, section_id: StringName)
 signal ship_status_removed(status_id: StringName, section_id: StringName)
 signal ship_snapshot_changed(snapshot: Dictionary)
+signal ship_upgrade_installed(upgrade_id: StringName)
 signal ship_sunk
 
 const DATA_PATH := "res://data/ship/ship_sections.json"
@@ -21,6 +22,7 @@ const DATA_SCHEMA_VERSION := 1
 var sections: Dictionary = {}
 var active_statuses: Dictionary = {}
 var status_definitions: Dictionary = {}
+var installed_upgrades: Array[StringName] = []
 
 
 func _ready() -> void:
@@ -69,6 +71,7 @@ func reset_ship() -> void:
 	sections.clear()
 	active_statuses.clear()
 	status_definitions.clear()
+	installed_upgrades.clear()
 	_load_definitions(false)
 
 
@@ -217,6 +220,35 @@ func is_section_operational(section_id: StringName) -> bool:
 	return state not in [&"disabled", &"destroyed"]
 
 
+func install_health_upgrade(
+	upgrade_id: StringName,
+	section_id: StringName,
+	maximum_health_bonus: float
+) -> bool:
+	var key := String(section_id)
+	if (
+		String(upgrade_id).is_empty()
+		or upgrade_id in installed_upgrades
+		or not sections.has(key)
+		or maximum_health_bonus <= 0.0
+	):
+		return false
+	var section: Dictionary = sections[key]
+	section["max_health"] = float(section["max_health"]) + maximum_health_bonus
+	section["current_health"] = float(section["current_health"]) \
+		+ maximum_health_bonus
+	_update_damage_state(section)
+	sections[key] = section
+	installed_upgrades.append(upgrade_id)
+	_sync_snapshot()
+	ship_upgrade_installed.emit(upgrade_id)
+	return true
+
+
+func has_upgrade(upgrade_id: StringName) -> bool:
+	return upgrade_id in installed_upgrades
+
+
 func _load_definitions(restore_snapshot: bool) -> void:
 	var data := JSON_DATA_LOADER.load_versioned_object(
 		DATA_PATH,
@@ -231,6 +263,12 @@ func _load_definitions(restore_snapshot: bool) -> void:
 	if restore_snapshot:
 		existing_sections = GameState.ship_state.get("sections", {})
 		existing_statuses = GameState.ship_state.get("active_statuses", {})
+		var saved_upgrades: Array = GameState.ship_state.get(
+			"installed_upgrades",
+			[]
+		)
+		for upgrade_variant: Variant in saved_upgrades:
+			installed_upgrades.append(StringName(upgrade_variant))
 
 	var definitions := JSON_DATA_LOADER.index_records(
 		data,
@@ -260,6 +298,10 @@ func _load_definitions(restore_snapshot: bool) -> void:
 			continue
 		if existing_sections.has(section_id):
 			var saved: Dictionary = existing_sections[section_id]
+			section["max_health"] = maxf(
+				float(section["max_health"]),
+				float(saved.get("max_health", section["max_health"]))
+			)
 			section["current_health"] = clampf(
 				float(saved.get("current_health", section["max_health"])),
 				0.0,
@@ -384,5 +426,6 @@ func _sync_snapshot() -> void:
 	GameState.ship_state = {
 		"sections": sections.duplicate(true),
 		"active_statuses": get_active_statuses(),
+		"installed_upgrades": installed_upgrades.duplicate(),
 	}
 	ship_snapshot_changed.emit(GameState.ship_state.duplicate(true))

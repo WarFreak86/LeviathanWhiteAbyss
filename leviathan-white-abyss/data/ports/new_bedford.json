@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "port_id": "new_bedford",
+  "starting_inventory": {
+    "coin": 100,
+    "food": 4,
+    "medicine": 1,
+    "wood": 4,
+    "rope": 2
+  },
+  "locations": [
+    {
+      "id": "tavern",
+      "name": "The Salt Widow",
+      "description": "Warm ale, bad debts, and sailors desperate enough to sign.",
+      "actions": [
+        {"id": "view_crew", "label": "View Crew", "cost": 0},
+        {"id": "hire_cook_mercer", "label": "Hire Ada Mercer — 25 coin", "cost": 25}
+      ]
+    },
+    {
+      "id": "shipyard",
+      "name": "Coffin & Keel Shipyard",
+      "description": "Tar-black slips where damaged hulls are made seaworthy.",
+      "actions": [
+        {"id": "repair_ship", "label": "Repair All Sections — 20 coin", "cost": 20},
+        {"id": "buy_reinforced_hull", "label": "Reinforced Oak Hull — 40 coin", "cost": 40}
+      ]
+    },
+    {
+      "id": "market",
+      "name": "Dockside Market",
+      "description": "Salt provisions, medicine, timber, and rope at harbor prices.",
+      "actions": [
+        {"id": "buy_supplies", "label": "Buy Supply Crate — 12 coin", "cost": 12}
+      ]
+    },
+    {
+      "id": "doctor",
+      "name": "Dr. Vale's Surgery",
+      "description": "A narrow room of boiled instruments and honest prognosis.",
+      "actions": [
+        {"id": "treat_crew", "label": "Treat All Crew — 15 coin", "cost": 15}
+      ]
+    },
+    {
+      "id": "church",
+      "name": "Seamen's Chapel",
+      "description": "A quiet bench for counsel the captain may still refuse.",
+      "actions": [
+        {"id": "accept_counsel", "label": "Accept Counsel — 10 coin", "cost": 10}
+      ]
+    },
+    {
+      "id": "hunt_board",
+      "name": "Whalers' Hunt Board",
+      "description": "One notice is nailed apart from the rest: BLACKFIN SAINT.",
+      "actions": [
+        {"id": "accept_blackfin_hunt", "label": "Accept Blackfin Hunt", "cost": 0}
+      ]
+    }
+  ],
+  "hireable_crew": [
+    {
+      "id": "cook_mercer",
+      "name": "Ada Mercer",
+      "role": "cook",
+      "health": 100.0,
+      "morale": 68.0,
+      "loyalty": 55.0,
+      "fear_resistance": 58.0,
+      "skill_level": 1,
+      "injury_state": "healthy",
+      "trauma": 0.0,
+      "status": "active",
+      "personal_event_chain": "mercer_galley_chain"
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "reinforced_oak_hull",
+      "name": "Reinforced Oak Hull",
+      "section_id": "hull",
+      "max_health_bonus": 25.0
+    }
+  ],
+  "supply_crate": {
+    "food": 5,
+    "medicine": 1,
+    "wood": 2,
+    "rope": 1
+  }
+}

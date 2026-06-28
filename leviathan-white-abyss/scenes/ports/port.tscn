@@ -1,11 +1,243 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=6 format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/ui/mode_placeholder.tscn" id="1_mode"]
+[ext_resource type="Script" path="res://scripts/ports/port_hub.gd" id="1_port"]
+[ext_resource type="PackedScene" path="res://scenes/characters/captain/captain.tscn" id="2_captain"]
+[ext_resource type="PackedScene" path="res://scenes/ui/crew_roster_panel.tscn" id="3_crew"]
 
-[node name="Port" instance=ExtResource("1_mode")]
-mode_id = &"port"
-heading = "New Bedford"
-description = "The harbor shell is ready. Crew hiring, repairs, supplies, upgrades, and the Blackfin hunt board will be added in later contained phases."
-primary_label = "Leave for Charted Waters"
-primary_state = &"sailing"
-primary_scene = "res://scenes/sailing/sailing.tscn"
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.035, 0.042, 0.043, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.33, 0.19, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="Style_button"]
+bg_color = Color(0.11, 0.12, 0.105, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.39, 0.32, 0.2, 1)
+
+[node name="Port" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_port")
+
+[node name="Sky" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 190.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.105, 0.16, 0.17, 1)
+
+[node name="Sea" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -170.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.035, 0.12, 0.145, 1)
+
+[node name="Warehouse" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 113, 93, 70, 219, 99, 219, 236, 0, 236)
+color = Color(0.12, 0.09, 0.065, 1)
+
+[node name="WarehouseRoof" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-8, 115, 91, 60, 230, 95, 218, 111, 94, 81, 0, 130)
+color = Color(0.055, 0.052, 0.047, 1)
+
+[node name="Dock" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 264, 248, 232, 337, 267, 253, 313, 0, 324)
+color = Color(0.19, 0.115, 0.06, 1)
+
+[node name="Captain" parent="." instance=ExtResource("2_captain")]
+unique_name_in_owner = true
+position = Vector2(540, 276)
+scale = Vector2(0.5, 0.5)
+
+[node name="HeaderPanel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 628.0
+offset_bottom = 64.0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="HBox" type="HBoxContainer" parent="HeaderPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="HeaderPanel/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.85, 0.76, 0.55, 1)
+theme_override_font_sizes/font_size = 18
+text = "  NEW BEDFORD"
+vertical_alignment = 1
+
+[node name="LedgerLabel" type="Label" parent="HeaderPanel/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(390, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "COIN 0   FOOD 0   MED 0   WOOD 0   ROPE 0\nCREW 0   MORALE 0   HULL 0/0"
+vertical_alignment = 1
+
+[node name="LocationsPanel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 74.0
+offset_right = 214.0
+offset_bottom = 276.0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Margin" type="MarginContainer" parent="LocationsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="LocationsPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="TavernButton" type="Button" parent="LocationsPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("Style_button")
+text = "Tavern"
+
+[node name="ShipyardButton" type="Button" parent="LocationsPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("Style_button")
+text = "Shipyard"
+
+[node name="MarketButton" type="Button" parent="LocationsPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("Style_button")
+text = "Market"
+
+[node name="DoctorButton" type="Button" parent="LocationsPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("Style_button")
+text = "Doctor"
+
+[node name="ChurchButton" type="Button" parent="LocationsPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("Style_button")
+text = "Church"
+
+[node name="HuntBoardButton" type="Button" parent="LocationsPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("Style_button")
+text = "Hunt Board"
+
+[node name="DetailPanel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 74.0
+offset_right = 458.0
+offset_bottom = 276.0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Margin" type="MarginContainer" parent="DetailPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="DetailPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="LocationTitle" type="Label" parent="DetailPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.72, 0.48, 1)
+theme_override_font_sizes/font_size = 16
+text = "The Salt Widow"
+
+[node name="LocationDescription" type="Label" parent="DetailPanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.7, 0.67, 1)
+theme_override_font_sizes/font_size = 11
+text = "Warm ale, bad debts, and sailors desperate enough to sign."
+autowrap_mode = 2
+
+[node name="ActionList" type="VBoxContainer" parent="DetailPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+
+[node name="ResultLabel" type="Label" parent="DetailPanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Choose a harbor service."
+autowrap_mode = 2
+
+[node name="FooterPanel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 286.0
+offset_right = 628.0
+offset_bottom = 350.0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="HBox" type="HBoxContainer" parent="FooterPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="VoyageLabel" type="Label" parent="FooterPanel/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.68, 0.58, 0.38, 1)
+text = "  NO HUNT ACCEPTED"
+vertical_alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="FooterPanel/HBox"]
+custom_minimum_size = Vector2(100, 42)
+layout_mode = 2
+theme_override_styles/normal = SubResource("Style_button")
+text = "Main Menu"
+
+[node name="LeaveButton" type="Button" parent="FooterPanel/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(146, 42)
+layout_mode = 2
+theme_override_styles/normal = SubResource("Style_button")
+text = "Cast Off"
+
+[node name="CrewRosterPanel" parent="." instance=ExtResource("3_crew")]
+unique_name_in_owner = true
+
+[connection signal="pressed" from="FooterPanel/HBox/MainMenuButton" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="FooterPanel/HBox/LeaveButton" to="." method="_on_leave_port_pressed"]

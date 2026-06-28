@@ -378,6 +378,16 @@ Before committing after a Codex task:
 - [ ] Test beast can move, damage the hull, retreat, and die.
 - [ ] `F7` safely spawns one active test beast.
 
+### Phase 12 New Bedford
+
+- [ ] All six port locations open and show their available services.
+- [ ] Crew can be viewed and Ada Mercer can be hired once.
+- [ ] Supplies, treatment, repairs, counsel, and Reinforced Oak Hull transact.
+- [ ] Failed or duplicate transactions consume no coin.
+- [ ] Starting inventory is granted once per new game.
+- [ ] Blackfin Hunt acceptance stores a stable ID and unlocks Cast Off.
+- [ ] Sailing receives the persistent crew, inventory, and ship state.
+
 ## 17. Bug Report Format
 
 Use this format when reporting bugs to Codex:

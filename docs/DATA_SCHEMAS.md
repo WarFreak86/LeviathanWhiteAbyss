@@ -682,7 +682,20 @@ damage over time, cooldown, maximum line length, break tension, and minimum
 damage tension. Sea beasts require health, movement, attack, retreat, and Depth
 availability fields. IDs are stable and lowercase snake_case.
 
-## 16. Stable Starting Resource IDs
+## 16. New Bedford Port
+
+Path:
+
+```text
+data/ports/new_bedford.json
+```
+
+The port definition contains stable location/action IDs, starting inventory,
+hireable crew records, upgrades, and a supply package. Transaction costs live
+beside their action definitions. One-time provisioning is guarded by a story
+flag rather than inferred from inventory contents.
+
+## 17. Stable Starting Resource IDs
 
 Core resources:
 - `coin`
@@ -698,6 +711,6 @@ Core resources:
 - `black_oil`
 - `tainted_meat`
 
-## 17. Save Compatibility Rule
+## 18. Save Compatibility Rule
 
 Once a data ID appears in a save file, do not rename it. If a name must change, add migration support.

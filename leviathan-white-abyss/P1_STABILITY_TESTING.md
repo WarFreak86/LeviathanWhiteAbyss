@@ -49,7 +49,7 @@ res://scenes/debug/captain_phase4_smoke_test.tscn
 
 These are intentionally not implemented by this stability pass:
 
-- New Bedford economy, hiring, upgrades, hunt board, and complete port loop
+- New Bedford economy balancing, dialogue, and production presentation
 - Versioned save/load and Continue
 - Blackfin Saint tracking, boss phases, deck breach, rewards, and return loop
 - Crew assignments, panic behavior, and treatment beyond the current roster

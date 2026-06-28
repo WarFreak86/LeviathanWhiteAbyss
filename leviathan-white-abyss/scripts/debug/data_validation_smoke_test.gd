@@ -137,6 +137,53 @@ func _run() -> void:
 		sea_beasts.has("charted_waters_test_beast"),
 		"test sea beast indexed"
 	)
+	var port_data := _check_versioned_data(
+		"res://data/ports/new_bedford.json",
+		[
+			"port_id",
+			"starting_inventory",
+			"locations",
+			"hireable_crew",
+			"upgrades",
+			"supply_crate",
+		]
+	)
+	var port_locations := JSON_DATA_LOADER.index_records(
+		port_data,
+		"locations",
+		["id", "name", "description", "actions"],
+		"res://data/ports/new_bedford.json"
+	)
+	_check(port_locations.size() == 6, "six New Bedford locations indexed")
+	var port_hires := JSON_DATA_LOADER.index_records(
+		port_data,
+		"hireable_crew",
+		[
+			"id",
+			"name",
+			"role",
+			"health",
+			"morale",
+			"loyalty",
+			"fear_resistance",
+			"skill_level",
+			"injury_state",
+			"trauma",
+			"status",
+		],
+		"res://data/ports/new_bedford.json"
+	)
+	_check(port_hires.has("cook_mercer"), "hireable cook indexed")
+	var port_upgrades := JSON_DATA_LOADER.index_records(
+		port_data,
+		"upgrades",
+		["id", "name", "section_id", "max_health_bonus"],
+		"res://data/ports/new_bedford.json"
+	)
+	_check(
+		port_upgrades.has("reinforced_oak_hull"),
+		"port hull upgrade indexed"
+	)
 	var enemy_data := _check_versioned_data(
 		"res://data/enemies/deck_enemies.json",
 		["enemies"]

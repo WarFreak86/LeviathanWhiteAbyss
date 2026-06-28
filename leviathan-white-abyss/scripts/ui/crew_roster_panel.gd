@@ -59,6 +59,11 @@ func _on_close_pressed() -> void:
 	panel.hide()
 
 
+func show_roster() -> void:
+	_refresh()
+	panel.show()
+
+
 func _on_morale_pressed() -> void:
 	CrewManager.adjust_all_morale(-10.0)
 

@@ -90,6 +90,66 @@ func get_active_crew_count() -> int:
 	return count
 
 
+func add_member(member_data: Dictionary) -> bool:
+	var member := member_data.duplicate(true)
+	var crew_id := StringName(member.get("id", ""))
+	if String(crew_id).is_empty() or _find_member_index(crew_id) >= 0:
+		return false
+	if not JSON_DATA_LOADER.validate_required_fields(
+		member,
+		[
+			"id",
+			"name",
+			"role",
+			"health",
+			"morale",
+			"loyalty",
+			"fear_resistance",
+			"skill_level",
+			"injury_state",
+			"trauma",
+			"status",
+		],
+		"new crew member"
+	):
+		return false
+	if not _validate_member(member):
+		return false
+	roster.append(member)
+	_sync_roster()
+	crew_roster_changed.emit(get_roster())
+	refresh_morale()
+	return true
+
+
+func heal_member(crew_id: StringName) -> bool:
+	var index := _find_member_index(crew_id)
+	if index < 0:
+		return false
+	var member: Dictionary = roster[index]
+	if String(member["status"]) == "dead":
+		return false
+	if (
+		is_equal_approx(float(member["health"]), 100.0)
+		and String(member["injury_state"]) == "healthy"
+	):
+		return false
+	member["health"] = 100.0
+	member["injury_state"] = "healthy"
+	member["status"] = "active"
+	roster[index] = member
+	_commit_member_change(crew_id, member)
+	return true
+
+
+func heal_all_active() -> int:
+	var healed := 0
+	for member: Dictionary in get_roster():
+		if heal_member(StringName(member["id"])):
+			healed += 1
+	return healed
+
+
 func set_member_morale(crew_id: StringName, value: float) -> bool:
 	var index := _find_member_index(crew_id)
 	if index < 0:
