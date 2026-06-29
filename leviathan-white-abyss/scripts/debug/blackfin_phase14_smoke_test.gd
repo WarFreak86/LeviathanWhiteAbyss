@@ -218,6 +218,18 @@ func _run() -> void:
 		bool(GameState.story_flags.get("first_mate_blackfin_warning_seen", false)),
 		"First Mate return warning delivered"
 	)
+	var warning_snapshot: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string(TEST_SAVE_PATH)
+	)
+	_check(
+		bool(
+			warning_snapshot["story_flags"].get(
+				"first_mate_blackfin_warning_seen",
+				false
+			)
+		),
+		"First Mate warning acknowledgment persists immediately"
+	)
 	_check(port.execute_action(&"treat_crew"), "port treats panicked crew")
 	for member: Dictionary in CrewManager.get_roster():
 		_check(

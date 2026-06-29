@@ -26,7 +26,7 @@ class AnimationSpec:
 SPECS = (
     AnimationSpec(
         "idle",
-        "ChatGPT Image Jun 27, 2026, 11_41_20 AM (1).png",
+        "captain_idle_source.png",
         4,
         128,
         160,
@@ -35,7 +35,7 @@ SPECS = (
     ),
     AnimationSpec(
         "walk",
-        "ChatGPT Image Jun 27, 2026, 11_41_20 AM (2).png",
+        "captain_walk_source.png",
         6,
         128,
         160,
@@ -44,7 +44,7 @@ SPECS = (
     ),
     AnimationSpec(
         "attack_harpoon",
-        "ChatGPT Image Jun 27, 2026, 11_41_20 AM (3).png",
+        "captain_attack_harpoon_source.png",
         6,
         192,
         160,

@@ -27,6 +27,7 @@ acceptance, transaction refusal, and the cast-off gate.
 
 - Locations are readable menu interactions over a simple harbor tableau.
 - Only one hire, upgrade, supply package, and hunt are included.
-- Save/load, complete economy balancing, dialogue, and production port art are
+- Complete economy balancing, expanded dialogue, and production port art remain
   later work.
-- The Blackfin contract unlocks Sailing; the actual hunt encounter is Phase 14.
+- Save/load was added in Phase 13. The Blackfin contract now unlocks the Phase 14
+  hunt encounter.

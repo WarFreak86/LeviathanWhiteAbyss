@@ -307,6 +307,7 @@ func _show_pending_return_event() -> void:
 		"Harrow: We killed a sick thing, Captain. "
 		+ "Do not mistake its death for absolution."
 	)
+	SaveManager.save_game(&"blackfin_warning_seen")
 
 
 func _connect_location_buttons() -> void:

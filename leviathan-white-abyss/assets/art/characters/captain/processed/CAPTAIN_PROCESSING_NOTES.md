@@ -2,11 +2,12 @@
 
 ## Phase 3 result
 
-The three supplied AI sheets were classified and processed as:
+The three supplied AI sheets were classified, given canonical source names, and
+processed as:
 
-- `(1)` → four-frame idle
-- `(2)` → six-frame walk
-- `(3)` → six-frame harpoon attack
+- `captain_idle_source.png` → four-frame idle
+- `captain_walk_source.png` → six-frame walk
+- `captain_attack_harpoon_source.png` → six-frame harpoon attack
 
 The raw files remain untouched in `source/`. Canonical transparent source strips
 are in `spritesheets/`, normalized runtime strips are in this directory, and

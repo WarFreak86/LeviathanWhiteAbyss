@@ -398,6 +398,30 @@ Before committing after a Codex task:
 - [ ] Missing, corrupt, old, future, and invalid-scene saves fail safely.
 - [ ] A failed load never partially mutates live state.
 
+### Phase 14 Blackfin Saint
+
+- [ ] Blood, dead fish, and false-lantern tracking clues advance in order.
+- [ ] A real harpoon projectile can damage the exposed weak point.
+- [ ] Tail slam, dive-and-ram, and toxic spray telegraph before resolving.
+- [ ] The Deck breach spawns three parasites and applies visible crew panic.
+- [ ] Captain movement, dodge, attack animation, and hit timing remain functional.
+- [ ] The final physical weak-point harpoon defeats Blackfin Saint.
+- [ ] Victory grants rewards, Obsession, Depth, and stable story flags once.
+- [ ] Before- and after-boss autosaves preserve the correct phase.
+- [ ] Return to New Bedford delivers Harrow's warning.
+
+### Phase 15 vertical-slice polish
+
+- [ ] Tracking HUD reports the next clue with distance and direction.
+- [ ] Boss impact markers and avoided-attack feedback remain readable.
+- [ ] Hunt HUD does not overlap navigation, harpoon, condition, or ship status.
+- [ ] Release builds hide all debug instructions and the complete debug panel.
+- [ ] Panicked crew appear in the roster and can be treated in port.
+- [ ] Interrupted `.tmp` and `.bak` saves recover safely.
+- [ ] Malformed nested ship or crew data fails before mutating live state.
+- [ ] Failure cancels delayed Deck and Sailing scene transitions.
+- [ ] Captain baseline alignment and attack frames 2–3 remain exact.
+
 ## 17. Bug Report Format
 
 Use this format when reporting bugs to Codex:

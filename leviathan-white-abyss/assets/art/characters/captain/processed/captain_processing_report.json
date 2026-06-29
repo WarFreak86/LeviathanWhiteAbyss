@@ -7,7 +7,7 @@
   },
   "animations": {
     "idle": {
-      "source_file": "leviathan-white-abyss/assets/art/characters/captain/source/ChatGPT Image Jun 27, 2026, 11_41_20 AM (1).png",
+      "source_file": "leviathan-white-abyss/assets/art/characters/captain/source/captain_idle_source.png",
       "transparent_source_file": "leviathan-white-abyss/assets/art/characters/captain/spritesheets/captain_idle.png",
       "output_file": "leviathan-white-abyss/assets/art/characters/captain/processed/captain_idle_clean.png",
       "frame_count": 4,
@@ -119,7 +119,7 @@
       ]
     },
     "walk": {
-      "source_file": "leviathan-white-abyss/assets/art/characters/captain/source/ChatGPT Image Jun 27, 2026, 11_41_20 AM (2).png",
+      "source_file": "leviathan-white-abyss/assets/art/characters/captain/source/captain_walk_source.png",
       "transparent_source_file": "leviathan-white-abyss/assets/art/characters/captain/spritesheets/captain_walk.png",
       "output_file": "leviathan-white-abyss/assets/art/characters/captain/processed/captain_walk_clean.png",
       "frame_count": 6,
@@ -275,7 +275,7 @@
       ]
     },
     "attack_harpoon": {
-      "source_file": "leviathan-white-abyss/assets/art/characters/captain/source/ChatGPT Image Jun 27, 2026, 11_41_20 AM (3).png",
+      "source_file": "leviathan-white-abyss/assets/art/characters/captain/source/captain_attack_harpoon_source.png",
       "transparent_source_file": "leviathan-white-abyss/assets/art/characters/captain/spritesheets/captain_attack_harpoon.png",
       "output_file": "leviathan-white-abyss/assets/art/characters/captain/processed/captain_attack_harpoon_clean.png",
       "frame_count": 6,
